@@ -165,6 +165,13 @@ body.playing.touch #mur{bottom:108px;left:18px}body.playing.touch #sfxBtn{left:1
 .rg-double{border-color:#f2c14e!important;outline:2px solid #ffe39a;outline-offset:3px}
 .rg-spin{border-style:dashed!important;border-color:#8fd0ff!important;box-shadow:0 0 10px rgba(90,168,255,.7)}
 .rg-orbit{border-color:#f2c14e!important;border-style:dotted!important;box-shadow:0 0 10px rgba(255,220,120,.6)}
+.rg-crescent{border-color:#dfe6f2!important;box-shadow:0 0 10px rgba(220,230,255,.7),inset 0 0 6px rgba(220,230,255,.5)}
+.rg-wave{border-color:#6ee7a0!important;border-style:double!important;border-width:4px!important;box-shadow:0 0 10px rgba(110,231,160,.6)}
+.sw.ring.rg-aurora{border:0;background:conic-gradient(#6ee7a0,#8fd0ff,#c59bff,#6ee7a0);-webkit-mask:radial-gradient(closest-side,transparent 72%,#000 75% 97%,transparent);mask:radial-gradient(closest-side,transparent 72%,#000 75% 97%,transparent)}
+.tr-sand{background-image:radial-gradient(circle,#f0cd87 0 2px,transparent 2.5px),radial-gradient(circle,#ffe7b0 0 1.4px,transparent 2px)!important;background-size:12px 11px,17px 15px!important}
+.tr-leaf{background-image:radial-gradient(ellipse 5px 2px,#82a546 0 90%,transparent),radial-gradient(ellipse 4px 2px,#6b8c36 0 90%,transparent)!important;background-size:19px 16px,13px 21px!important}
+.tr-snow{background-image:radial-gradient(circle,#f4f9ff 0 2px,transparent 2.5px),radial-gradient(circle,#dbe9ff 0 1.4px,transparent 2px)!important;background-size:15px 14px,22px 19px!important}
+#shopPerk{display:block;color:#9fe8bf;font-weight:600;margin-bottom:4px}#shopPerk:empty{display:none}
 .tr-rainbow{background-image:radial-gradient(circle,#ff6b6b 0 3px,transparent 3.5px),radial-gradient(circle,#6ee7a0 0 2.5px,transparent 3px),radial-gradient(circle,#5aa8ff 0 3px,transparent 3.5px),radial-gradient(circle,#ffd36b 0 2px,transparent 2.5px)!important;background-size:17px 15px,21px 19px,26px 23px,12px 13px!important}
 .tr-firefly{background-image:radial-gradient(circle,#f4ffb0 0 2px,rgba(220,255,120,.5) 3px,transparent 7px),radial-gradient(circle,#f4ffb0 0 1.5px,rgba(220,255,120,.4) 2.5px,transparent 6px)!important;background-size:24px 22px,17px 19px!important}
 .tr-meteor{background-image:linear-gradient(155deg,transparent 40%,#fff6d8 47%,rgba(255,170,80,.6) 50%,transparent 56%),linear-gradient(155deg,transparent 60%,#fff6d8 64%,transparent 69%)!important}
@@ -305,7 +312,7 @@ body.tutmap #lb{opacity:.35}
   <div class="ib shopib">
     <div class="ibh"><h2 id="shopT">Skin shop</h2><span id="shopBal" class="bal"></span><button id="shopX" type="button" aria-label="Close">&times;</button></div>
     <div class="shopw">
-      <div class="shopL"><canvas id="shopPv" width="200" height="200" aria-label="Skin preview"></canvas><b id="shopName"></b><button id="shopAct" type="button"></button><small id="shopNote"></small><div id="payRow" hidden><button type="button" id="payCode">Purchase code</button><a href="kebijakan.html" target="_blank" rel="noopener">Terms &amp; policy</a></div></div>
+      <div class="shopL"><canvas id="shopPv" width="200" height="200" aria-label="Skin preview"></canvas><b id="shopName"></b><button id="shopAct" type="button"></button><small id="shopPerk"></small><small id="shopNote"></small><div id="payRow" hidden><button type="button" id="payCode">Purchase code</button><a href="kebijakan.html" target="_blank" rel="noopener">Terms &amp; policy</a></div></div>
       <div class="shopR"><div id="shopTabs" role="tablist"></div><div id="shopGrid"></div></div>
     </div>
   </div>
@@ -449,7 +456,7 @@ class Kafilah{
   get headR(){return 13+Math.min(11,this.len*.04)}
   get segR(){return 9+Math.min(9,this.len*.03)}
   update(dt){
-    const d=angDiff(this.target,this.a),tr=(this.boost?3:4.2)*dt;this.a+=clamp(d,-tr,tr);
+    const d=angDiff(this.target,this.a),tr=(this.boost?3:4.2)*dt*(this===player?mst('turn',1):1);this.a+=clamp(d,-tr,tr);
     const fast=this.boost&&this.len>6,sp=(fast?380:220)*(this.bot?.9:1)*(this===player?mst('spd',1):1);
     if(fast&&!(this===player&&kurmaT>0)){this.len-=2.2*dt*(this===player?mst('run',1):1);this.dropT+=dt;if(this.dropT>.3&&this.segs.length){this.dropT=0;const t=this.segs[this.segs.length-1];NETW.dropOK=this===player;addOrb(t.x,t.y,'cahaya',1);NETW.dropOK=false}}
     this.x+=Math.cos(this.a)*sp*dt;this.y+=Math.sin(this.a)*sp*dt;
@@ -586,7 +593,7 @@ function startGame(){
   NET.life++;NET.killer=null;NETW.killer=0;NETW.lookDirty=true;
   if(!$('name').value.trim())$('name').value=uniqueName();const name=$('name').value.trim().slice(0,26);
   const [x,y]=safeSpawn(cam.x,cam.y);
-  player=new Kafilah(name,x,y,'#f2c14e',false,10);player.cfg={...pcfg};player.mount=(typeof eq==='function'&&eq('tunggangan')&&eq('tunggangan').v)||null;
+  player=new Kafilah(name,x,y,'#f2c14e',false,10);player.cfg={...pcfg};player.mount=(typeof eq==='function'&&eq('tunggangan')&&eq('tunggangan').v)||null;if(typeof calcPerks==='function')calcPerks();
   gameT=0;nextEvent=30;nextType='swarm';swarm=[];dajjal=null;fireballs=[];fx=[];swarmT=0;protect=0;kahfi=0;score=0;maxLen=10;pendingDeath=null;
   orbs=orbs.filter(o=>o.type!=='harta');
   state='play';$('menu').classList.add('hidden');$('stats').classList.remove('hidden');$('lb').classList.remove('hidden');
@@ -602,7 +609,7 @@ function gameOver(reason){
   const t=Math.floor(gameT);
   $('result').innerHTML=`<div class="why"></div><div>Score <b>${sc}</b> · Most followers <b>${Math.floor(maxLen)}</b> · Survived <b>${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</b></div><div style="color:#a99f8c;font-size:14px">Best: ${best}</div>`;
   $('result').querySelector('.why').textContent=reason;
-  {const earn=Math.max(1,Math.floor(sc/100));dinarAdd(earn);saveST();$('result').insertAdjacentHTML('beforeend',`<div class="earn">+${earn} Dinar for the skin shop</div>`)}
+  {const earn=Math.max(1,Math.floor(sc/100*mst('dinar',1)));dinarAdd(earn);saveST();$('result').insertAdjacentHTML('beforeend',`<div class="earn">+${earn} Dinar for the skin shop</div>`)}
   $('play').textContent='Play Again';
   player=null;state='dead';dajjal=null;illusion=false;
   $('menu').classList.remove('hidden');$('stats').classList.add('hidden');$('lb').classList.add('hidden');bb.classList.add('hidden');$('illu').classList.add('hidden');mb.classList.remove('touch');murSave();
@@ -643,9 +650,9 @@ function collect(k,o){
   if(k===player)evt(o.type==='kahfi'?'kahfiOrb':o.type==='harta'?'hurt':(o.type==='besi'||o.type==='tembaga'||o.type==='kurma'||o.type==='zamzam')?'mat':'orb',o);
   if(o.type==='kurma'||o.type==='zamzam'){bekal(k,o);return}
   if(o.type==='besi'||o.type==='tembaga'){if(k===player){mat[o.type]++;matUI()}return}
-  if(o.type==='cahaya'){k.len+=o.v*.45;if(k===player)score+=o.v*10}
-  else if(o.type==='kahfi'){if(k===player){kahfi++;score+=25;if(kahfi>=10){kahfi=0;protect=30;evt('protect');banner('The light of Al-Kahf protects you!','30 seconds of immunity to Dajjal and Ya\'juj Ma\'juj')}else toast(`Al-Kahf light ${kahfi}/10`)}else k.len+=.45}
-  else if(o.type==='harta'){if(k===player){if(protect>0)toast('You see the treasure is fake.','hp');else{k.len-=3;hitFlash=.4;toast('Dajjal\'s treasure is a trick! −3 followers','hh',1200)}}else k.len-=3}
+  if(o.type==='cahaya'){k.len+=o.v*.45*(k===player?mst('grow',1):1);if(k===player)score+=o.v*10}
+  else if(o.type==='kahfi'){if(k===player){kahfi++;score+=25;if(kahfi>=10){kahfi=0;protect=30*mst('kahfi',1);evt('protect');banner('The light of Al-Kahf protects you!',`${Math.round(protect)} seconds of immunity to Dajjal and Ya'juj Ma'juj`)}else toast(`Al-Kahf light ${kahfi}/10`)}else k.len+=.45}
+  else if(o.type==='harta'){if(k===player){if(protect>0)toast('You see the treasure is fake.','hp');else{const n=Math.max(1,Math.round(3*mst('harta',1)));k.len-=n;hitFlash=.4;toast(`Dajjal's treasure is a trick! −${n} followers`,'hh',1200)}}else k.len-=3}
 }
 
 function update(dt){
@@ -879,10 +886,9 @@ function drawOrb(o,t){
 }
 const SPR={},CELL=96;
 /* tunggangan: tinggi pelana (h) dan geser depan (f) dalam satuan Blender; sprite 128 px, 8 arah x 8 langkah */
-const MOUNTS={camel:{h:1.85,f:-.08},camelw:{h:1.85,f:-.08},horse:{h:1.42,f:-.02},horseb:{h:1.42,f:-.02},donkey:{h:1.16,f:-.02},mule:{h:1.16,f:-.02}};
-const MSTAT={camel:{fire:.5,water:1.5},camelw:{fire:.5,water:1.5,mag:1.7},horse:{spd:1.12},horseb:{spd:1.15,run:.75},donkey:{run:.6},mule:{dfire:.6,steal:.5}};
+const MOUNTS={camel:{h:1.85,f:-.08},camelw:{h:1.85,f:-.08},camelg:{h:1.85,f:-.08},camelb:{h:1.85,f:-.08},horse:{h:1.42,f:-.02},horseb:{h:1.42,f:-.02},horseg:{h:1.42,f:-.02},donkey:{h:1.16,f:-.02},donkeyw:{h:1.16,f:-.02},mule:{h:1.16,f:-.02}};
 const MIMG={};function mountImg(v){if(!MOUNTS[v])return null;let im=MIMG[v];if(!im){im=MIMG[v]=new Image();im.src='sprites/mount_'+v+'.png'}return im.complete&&im.naturalWidth?im:null}
-function mst(key,def){const m=player&&player.mount&&MSTAT[player.mount];return m&&m[key]!=null?m[key]:def}
+let PK={};function mst(key,def){const v=PK[key];return v!=null?v:def}
 const mountLift=(k,D)=>k.mount&&MOUNTS[k.mount]?(MOUNTS[k.mount].h*.37155-.297)*D:0;
 for(const n of['leader','man','woman','dajjal','goblin','decor']){const im=new Image();im.src='sprites/'+n+'.png';SPR[n]=im}
 const LAY=['base','skin','robe','beard','head_sorban','head_peci','head_ghutrah','igal','item_lantern','item_torch','item_staff'],LIMG={};let layReady=0;
@@ -1317,14 +1323,15 @@ addEventListener('keydown',e=>{if(e.key==='Enter'&&state==='play'&&!isTyping()){
 /* ---------- bahan & Dinding Zulqarnain ---------- */
 const mat={besi:0,tembaga:0};let walls=[];
 function rndOrbType(){const r=Math.random();return r<.022?'kahfi':r<.037?'besi':r<.052?'tembaga':r<.061?'kurma':'cahaya'}
-function matUI(){const ok=mat.besi>=5&&mat.tembaga>=5;$('sMat').innerHTML=(mat.besi||mat.tembaga)?`<i class="mb"></i>Iron ${Math.min(mat.besi,99)}/5 <i class="mt2"></i>Copper ${Math.min(mat.tembaga,99)}/5${ok?' · <b>ready to build</b>':''}`:'';
+function matUI(){const need=Math.round(mst('fcost',5)),ok=mat.besi>=need&&mat.tembaga>=need;$('sMat').innerHTML=(mat.besi||mat.tembaga)?`<i class="mb"></i>Iron ${Math.min(mat.besi,99)}/${need} <i class="mt2"></i>Copper ${Math.min(mat.tembaga,99)}/${need}${ok?' · <b>ready to build</b>':''}`:'';
   $('wallBtn').classList.toggle('ready',ok);$('wallBtn').classList.toggle('active',!!fort)}
 let fort=null,fortPoly=[];
 function buildWall(){if(!player||state!=='play')return;
-  if(mat.besi<5||mat.tembaga<5){toast('You need 5 iron and 5 copper to build the wall.','wneed',2500);return}
-  mat.besi-=5;mat.tembaga-=5;
-  if(fort)fort.t=40;else fort={t:40,age:0};
-  prog('wall',1);sfx.wall();banner('The Wall of Dhul-Qarnayn shields your caravan!',"Protected from Ya'juj Ma'juj, Dajjal's attacks and collisions for 40 seconds.");matUI()}
+  const need=Math.round(mst('fcost',5)),dur=Math.round(40*mst('fortT',1));
+  if(mat.besi<need||mat.tembaga<need){toast(`You need ${need} iron and ${need} copper to build the wall.`,'wneed',2500);return}
+  mat.besi-=need;mat.tembaga-=need;
+  if(fort)fort.t=dur;else fort={t:dur,age:0};
+  prog('wall',1);sfx.wall();banner('The Wall of Dhul-Qarnayn shields your caravan!',`Protected from Ya'juj Ma'juj, Dajjal's attacks and collisions for ${dur} seconds.`);matUI()}
 // benteng = selubung cembung di sekitar pemimpin dan seluruh anggota, diperlebar, ikut bergerak bersama kafilah
 function fortUpdate(dt){
   walls=[];fortPoly=[];if(!fort)return;fort.t-=dt;fort.age+=dt;
@@ -1473,8 +1480,8 @@ function tryAlly(){if(!player)return;if(NETW.on){netSendMsg({t:'ally'});return}c
 /* ---------- 12. bekal: kurma & air zamzam ---------- */
 let kurmaT=0,zamT=0;
 function bekal(k,o){
-  if(o.type==='kurma'){if(k===player){kurmaT=20;toast('Dates! Run without tiring for 20 seconds.','kurma',3000)}}
-  else{k.len+=8;if(k===player){score+=40;toast('Zamzam water refreshes: +8 followers','zam',2500)}}}
+  if(o.type==='kurma'){if(k===player){kurmaT=20*mst('kurma',1);toast(`Dates! Run without tiring for ${Math.round(kurmaT)} seconds.`,'kurma',3000)}}
+  else{const n=k===player?Math.round(8*mst('zam',1)):8;k.len+=n;if(k===player){score+=40;toast(`Zamzam water refreshes: +${n} followers`,'zam',2500)}}}
 function zamzamTick(dt,P){if((zamT-=dt)>0)return;zamT=1;const m=SAFES.find(s=>s.kind==='makkah');if(!m)return;
   if((P.x-m.x)**2+(P.y-m.y)**2>1900*1900)return;let n=0;for(const o of orbs)if(o.type==='zamzam')n++;
   if(n<6){const a=rnd(0,TAU),d=m.r+rnd(70,420);addOrb(m.x+Math.cos(a)*d,m.y+Math.sin(a)*d,'zamzam')}}
@@ -1548,70 +1555,109 @@ function drawBigMap(){
 
 /* ================= TOKO SKIN ================= */
 const SHOP=[
-  {id:'robe_ungu',cat:'jubah',n:'Andalus Purple',v:'#4b2a6b',p:150},
-  {id:'robe_zamrud',cat:'jubah',n:'Emerald Green',v:'#0f5c4a',p:150},
-  {id:'robe_samudra',cat:'jubah',n:'Ocean Blue',v:'#1f3f8a',p:150},
-  {id:'robe_pasir',cat:'jubah',n:'Desert Sand',v:'#b8925a',p:120},
-  {id:'robe_delima',cat:'jubah',n:'Pomegranate Red',v:'#8a1d2e',p:150},
-  {id:'robe_malam',cat:'jubah',n:'Starry Night',v:'#16182e',rp:15000,p:750,ex:true,fx:'stars',d:'Tiny stars twinkle around your leader.'},
-  {id:'robe_sulam',cat:'jubah',n:'Gold-Embroidered Black',v:'#141210',rp:25000,p:1250,ex:true,fx:'gold',d:'Gold dust swirls around the robe.'},
-  {id:'robe_fajar',cat:'jubah',n:'Sunrise Orange',v:'#c2561f',rp:15000,p:750,ex:true,fx:'warm',d:'A warm glow like the rising sun.'},
-  {id:'robe_salju',cat:'jubah',n:'Snow White',v:'#eef0f4',rp:20000,p:1000,ex:true,fx:'frost',d:'Sparkling blue ice crystals drift slowly.'},
-  {id:'robe_marun',cat:'jubah',n:'Noble Maroon',v:'#5c1020',rp:25000,p:1250,ex:true,fx:'ruby',d:'Ruby sparks swirl all around.'},
-  {id:'head_emas',cat:'penutup',n:'Gold',v:'#d6a93c',p:200},
-  {id:'head_langit',cat:'penutup',n:'Sky Blue',v:'#5a9ad8',p:120},
-  {id:'head_ungu',cat:'penutup',n:'Purple',v:'#7a4f9e',p:120},
-  {id:'head_mutiara',cat:'penutup',n:'Pearl',v:'#f3efe6',rp:10000,p:500,ex:true,fx:'pearl',d:'Shimmering pearls above the head.'},
-  {id:'head_emasmurni',cat:'penutup',n:'Pure Gold',v:'#f0c040',rp:15000,p:750,ex:true,fx:'gold',d:'Golden headwear with a twinkling shine.'},
-  {id:'head_perak',cat:'penutup',n:'Shining Silver',v:'#c9d1db',rp:10000,p:500,ex:true,fx:'frost',d:'A cool, twinkling silver shine.'},
-  {id:'head_zamrud',cat:'penutup',n:'Emerald',v:'#1f8a62',rp:15000,p:750,ex:true,fx:'emerald',d:'An emerald sparkle above the head.'},
-  {id:'lamp_emas',cat:'lentera',n:'Golden Light',v:'255,214,120',def:true},
-  {id:'lamp_zamrud',cat:'lentera',n:'Emerald Light',v:'110,231,160',p:180},
-  {id:'lamp_biru',cat:'lentera',n:'Blue Light',v:'120,180,255',p:180},
-  {id:'lamp_mawar',cat:'lentera',n:'Rose Light',v:'255,140,190',p:180},
-  {id:'lamp_bulan',cat:'lentera',n:'Moonlight',v:'225,235,255',rp:10000,p:500,ex:true,big:true,d:'A soft silver light that reaches farther.'},
-  {id:'lamp_pelangi',cat:'lentera',n:'Rainbow Lantern',v:'rainbow',rp:20000,p:1000,ex:true,d:'The light slowly cycles through the rainbow.'},
-  {id:'lamp_apibiru',cat:'lentera',n:'Blue Flame',v:'blueflame',rp:15000,p:750,ex:true,d:'A blue glow that flickers like fire.'},
-  {id:'lamp_fajar',cat:'lentera',n:'Dawn Light',v:'dawn',rp:15000,p:750,ex:true,d:'Shifts from orange to pink, like the sky at dawn.'},
-  {id:'lamp_agung',cat:'lentera',n:'Grand Light',v:'255,246,215',rp:25000,p:1250,ex:true,big:true,d:'A warm white light with the widest reach.'},
-  {id:'ring_emas',cat:'cincin',n:'Gold',v:'#f2c14e',def:true},
-  {id:'ring_zamrud',cat:'cincin',n:'Emerald',v:'#3fd39a',p:150},
-  {id:'ring_biru',cat:'cincin',n:'Blue',v:'#5aa8ff',p:150},
-  {id:'ring_putih',cat:'cincin',n:'White',v:'#f4f1ea',p:150},
-  {id:'ring_pelangi',cat:'cincin',n:'Rainbow',v:'rainbow',p:400},
-  {id:'ring_api',cat:'cincin',n:'Ring of Fire',v:'fire',rp:15000,p:750,ex:true,d:'A blazing ring of flames.'},
-  {id:'ring_ganda',cat:'cincin',n:'Twin Gold',v:'double',rp:10000,p:500,ex:true,d:'Two golden rings that pulse in turn.'},
-  {id:'ring_putar',cat:'cincin',n:'Blue Vortex',v:'spin',rp:15000,p:750,ex:true,d:'A blue line that keeps spinning.'},
-  {id:'ring_orbit',cat:'cincin',n:'Orbiting Stars',v:'orbit',rp:20000,p:1000,ex:true,d:'Little stars orbit your caravan.'},
-  {id:'fort_besi',cat:'benteng',n:'Iron & Copper',v:{g:['#8d939b','#5a6068','#3a3e45'],s:'255,150,60',f:'#ffb070'},def:true},
-  {id:'fort_perak',cat:'benteng',n:'Silver & Blue',v:{g:['#e3e9f0','#9eaabb','#5d6878'],s:'120,190,255',f:'#8ec5ff'},p:300},
-  {id:'fort_batu',cat:'benteng',n:'Stone & Gold',v:{g:['#cdbb9c','#93806a','#5e5040'],s:'255,210,110',f:'#ffd27a'},p:300},
-  {id:'fort_zamrud',cat:'benteng',n:'Glowing Emerald',v:{g:['#4a8f78','#24594a','#123a30'],s:'110,231,160',f:'#6ee7a0'},rp:20000,p:1000,ex:true,d:'Green walls with glowing seams.'},
-  {id:'fort_kristal',cat:'benteng',n:'Ice Crystal',v:{g:['#eef8ff','#a9d8f5','#5d9ac4'],s:'170,230,255',f:'#bfe9ff'},rp:20000,p:1000,ex:true,d:'Walls clear as ice with a pale blue glow.'},
-  {id:'fort_emasraja',cat:'benteng',n:'Royal Gold',v:{g:['#ffe08a','#c9962c','#7a5410'],s:'255,230,140',f:'#ffe08a'},rp:35000,p:1750,ex:true,d:'A gleaming golden fortress, the grandest of all.'},
-  {id:'fort_obsidian',cat:'benteng',n:'Lava Obsidian',v:{g:['#3a3440','#221d27','#0f0c12'],s:'255,90,40',f:'#ff7a3d'},rp:25000,p:1250,ex:true,d:'Black stone with glowing lava cracks.'},
-  {id:'fort_mawar',cat:'benteng',n:'Dusk Rose',v:{g:['#f6c6d4','#c47a92','#7a3d52'],s:'255,150,190',f:'#ffa0c4'},rp:20000,p:1000,ex:true,d:'Soft pink walls like the dusk sky.'},
-  {id:'mount_none',cat:'tunggangan',n:'On foot',v:null,def:true,d:'No mount.'},
-  {id:'mount_donkey',cat:'tunggangan',n:'Donkey',v:'donkey',p:150,d:'Steady pace: running drains followers 40% slower.'},
-  {id:'mount_camel',cat:'tunggangan',n:'Camel',v:'camel',p:200,d:'Desert-born: fire burns 50% slower and springs add followers 50% faster.'},
-  {id:'mount_mule',cat:'tunggangan',n:'Mule',v:'mule',p:250,d:"Tough: Dajjal's fire takes 40% fewer followers, and half of Ya'juj Ma'juj attacks fail to steal."},
-  {id:'mount_horse',cat:'tunggangan',n:'Arabian Horse',v:'horse',p:300,d:'Swift: +12% speed.'},
-  {id:'mount_camelw',cat:'tunggangan',n:'White Camel',v:'camelw',rp:25000,p:1250,ex:true,d:'Desert-born light magnet: +70% light pickup range, fire burns 50% slower.'},
-  {id:'mount_horseb',cat:'tunggangan',n:'Black Horse',v:'horseb',rp:30000,p:1500,ex:true,d:'+15% speed and running costs 25% less.'},
-  {id:'trail_none',cat:'jejak',n:'No trail',v:null,def:true},
-  {id:'trail_debu',cat:'jejak',n:'Gold Dust',v:'gold',p:150},
-  {id:'trail_bintang',cat:'jejak',n:'Stars',v:'star',p:250},
-  {id:'trail_kelopak',cat:'jejak',n:'Rose Petals',v:'petal',p:250},
-  {id:'trail_pelangi',cat:'jejak',n:'Rainbow Trail',v:'rainbow',rp:15000,p:750,ex:true,d:'Colorful sparks with every step.'},
-  {id:'trail_kunang',cat:'jejak',n:'Fireflies',v:'firefly',rp:10000,p:500,ex:true,d:'Little fireflies flutter behind you.'},
-  {id:'trail_meteor',cat:'jejak',n:'Shooting Stars',v:'meteor',rp:20000,p:1000,ex:true,d:'Shooting-star streaks follow your steps.'},
-  {id:'trail_kupu',cat:'jejak',n:'Golden Butterflies',v:'butterfly',rp:20000,p:1000,ex:true,d:'Golden butterflies flutter behind the caravan.'}
+  {id:'robe_ungu',cat:'jubah',n:'Andalus Purple',v:'#4b2a6b',p:150,pk:{kahfi:1.08}},
+  {id:'robe_zamrud',cat:'jubah',n:'Emerald Green',v:'#0f5c4a',p:150,pk:{water:1.12}},
+  {id:'robe_samudra',cat:'jubah',n:'Ocean Blue',v:'#1f3f8a',p:150,pk:{steal:.88}},
+  {id:'robe_pasir',cat:'jubah',n:'Desert Sand',v:'#b8925a',p:120,pk:{fire:.85}},
+  {id:'robe_delima',cat:'jubah',n:'Pomegranate Red',v:'#8a1d2e',p:150,pk:{dfire:.88}},
+  {id:'robe_malam',cat:'jubah',n:'Starry Night',v:'#16182e',rp:15000,p:750,ex:true,fx:'stars',d:'Tiny stars twinkle around your leader.',pk:{harta:.6,kahfi:1.1}},
+  {id:'robe_sulam',cat:'jubah',n:'Gold-Embroidered Black',v:'#141210',rp:25000,p:1250,ex:true,fx:'gold',d:'Gold dust swirls around the robe.',pk:{dinar:1.15,harta:.85}},
+  {id:'robe_fajar',cat:'jubah',n:'Sunrise Orange',v:'#c2561f',rp:15000,p:750,ex:true,fx:'warm',d:'A warm glow like the rising sun.',pk:{fire:.7}},
+  {id:'robe_salju',cat:'jubah',n:'Snow White',v:'#eef0f4',rp:20000,p:1000,ex:true,fx:'frost',d:'Sparkling blue ice crystals drift slowly.',pk:{fire:.8,water:1.15}},
+  {id:'robe_marun',cat:'jubah',n:'Noble Maroon',v:'#5c1020',rp:25000,p:1250,ex:true,fx:'ruby',d:'Ruby sparks swirl all around.',pk:{dfire:.7,steal:.85}},
+  {id:'robe_safir',cat:'jubah',n:'Sapphire Blue',v:'#173a86',rp:20000,p:1000,ex:true,fx:'sapphire',d:'Sapphire-blue sparkles swirl slowly around the robe.',pk:{steal:.7}},
+  {id:'robe_kurma',cat:'jubah',n:'Date Brown',v:'#4a2a16',rp:15000,p:750,ex:true,fx:'sand',d:'Golden grains of sand dance around the robe.',pk:{kurma:1.4,run:.9}},
+  {id:'robe_zaitun',cat:'jubah',n:'Olive Green',v:'#4c5a22',rp:20000,p:1000,ex:true,fx:'emerald',d:'A calming olive-green shimmer.',pk:{water:1.25,zam:1.2}},
+  {id:'robe_lembayung',cat:'jubah',n:'Twilight Violet',v:'#3e1f5e',rp:25000,p:1250,ex:true,fx:'amethyst',d:'A violet glow like the evening sky.',pk:{kahfi:1.25}},
+  {id:'head_emas',cat:'penutup',n:'Gold',v:'#d6a93c',p:200,pk:{dinar:1.06}},
+  {id:'head_langit',cat:'penutup',n:'Sky Blue',v:'#5a9ad8',p:120,pk:{turn:1.05}},
+  {id:'head_ungu',cat:'penutup',n:'Purple',v:'#7a4f9e',p:120,pk:{kahfi:1.08}},
+  {id:'head_mutiara',cat:'penutup',n:'Pearl',v:'#f3efe6',rp:10000,p:500,ex:true,fx:'pearl',d:'Shimmering pearls above the head.',pk:{kahfi:1.15}},
+  {id:'head_emasmurni',cat:'penutup',n:'Pure Gold',v:'#f0c040',rp:15000,p:750,ex:true,fx:'gold',d:'Golden headwear with a twinkling shine.',pk:{dinar:1.12}},
+  {id:'head_perak',cat:'penutup',n:'Shining Silver',v:'#c9d1db',rp:10000,p:500,ex:true,fx:'frost',d:'A cool, twinkling silver shine.',pk:{harta:.7}},
+  {id:'head_zamrud',cat:'penutup',n:'Emerald',v:'#1f8a62',rp:15000,p:750,ex:true,fx:'emerald',d:'An emerald sparkle above the head.',pk:{water:1.12,kahfi:1.05}},
+  {id:'head_safir',cat:'penutup',n:'Sapphire',v:'#2a55c8',rp:15000,p:750,ex:true,fx:'sapphire',d:'Sapphire-blue sparkles above the head.',pk:{steal:.82}},
+  {id:'head_mawar',cat:'penutup',n:'Rose',v:'#e07a9a',rp:10000,p:500,ex:true,fx:'rose',d:'Pink petals of light above the head.',pk:{zam:1.3}},
+  {id:'head_obsidian',cat:'penutup',n:'Obsidian',v:'#1b1722',rp:15000,p:750,ex:true,fx:'ruby',d:'Deep black with red sparks.',pk:{dfire:.8}},
+  {id:'head_pasir',cat:'penutup',n:'Sand Gold',v:'#c9a265',rp:10000,p:500,ex:true,fx:'sand',d:'Golden like desert sand at dusk.',pk:{fire:.8}},
+  {id:'lamp_emas',cat:'lentera',n:'Golden Light',v:'255,214,120',def:true,pk:{mag:1.05}},
+  {id:'lamp_zamrud',cat:'lentera',n:'Emerald Light',v:'110,231,160',p:180,pk:{grow:1.06}},
+  {id:'lamp_biru',cat:'lentera',n:'Blue Light',v:'120,180,255',p:180,pk:{mag:1.1}},
+  {id:'lamp_mawar',cat:'lentera',n:'Rose Light',v:'255,140,190',p:180,pk:{zam:1.1}},
+  {id:'lamp_bulan',cat:'lentera',n:'Moonlight',v:'225,235,255',rp:10000,p:500,ex:true,big:true,d:'A soft silver light that reaches farther.',pk:{mag:1.3}},
+  {id:'lamp_pelangi',cat:'lentera',n:'Rainbow Lantern',v:'rainbow',rp:20000,p:1000,ex:true,d:'The light slowly cycles through the rainbow.',pk:{grow:1.12,mag:1.08}},
+  {id:'lamp_apibiru',cat:'lentera',n:'Blue Flame',v:'blueflame',rp:15000,p:750,ex:true,d:'A blue glow that flickers like fire.',pk:{fire:.8,mag:1.1}},
+  {id:'lamp_fajar',cat:'lentera',n:'Dawn Light',v:'dawn',rp:15000,p:750,ex:true,d:'Shifts from orange to pink, like the sky at dawn.',pk:{kurma:1.3,grow:1.05}},
+  {id:'lamp_agung',cat:'lentera',n:'Grand Light',v:'255,246,215',rp:25000,p:1250,ex:true,big:true,d:'A warm white light with the widest reach.',pk:{mag:1.4,kahfi:1.08}},
+  {id:'lamp_aurora',cat:'lentera',n:'Aurora Light',v:'aurora',rp:20000,p:1000,ex:true,d:'Green and violet light shifting like an aurora.',pk:{grow:1.12,water:1.1}},
+  {id:'lamp_bara',cat:'lentera',n:'Embers',v:'ember',rp:15000,p:750,ex:true,d:'Warm, flickering orange embers.',pk:{dfire:.85,mag:1.1}},
+  {id:'lamp_bintang',cat:'lentera',n:'Starlight',v:'starlight',rp:25000,p:1250,ex:true,big:true,d:'White light twinkling like the morning star.',pk:{kahfi:1.15,mag:1.15}},
+  {id:'ring_emas',cat:'cincin',n:'Gold',v:'#f2c14e',def:true,pk:{dinar:1.03}},
+  {id:'ring_zamrud',cat:'cincin',n:'Emerald',v:'#3fd39a',p:150,pk:{water:1.06}},
+  {id:'ring_biru',cat:'cincin',n:'Blue',v:'#5aa8ff',p:150,pk:{steal:.94}},
+  {id:'ring_putih',cat:'cincin',n:'White',v:'#f4f1ea',p:150,pk:{kahfi:1.05}},
+  {id:'ring_pelangi',cat:'cincin',n:'Rainbow',v:'rainbow',p:400,pk:{grow:1.08}},
+  {id:'ring_api',cat:'cincin',n:'Ring of Fire',v:'fire',rp:15000,p:750,ex:true,d:'A blazing ring of flames.',pk:{fire:.75}},
+  {id:'ring_ganda',cat:'cincin',n:'Twin Gold',v:'double',rp:10000,p:500,ex:true,d:'Two golden rings that pulse in turn.',pk:{dinar:1.1,grow:1.04}},
+  {id:'ring_putar',cat:'cincin',n:'Blue Vortex',v:'spin',rp:15000,p:750,ex:true,d:'A blue line that keeps spinning.',pk:{turn:1.12}},
+  {id:'ring_orbit',cat:'cincin',n:'Orbiting Stars',v:'orbit',rp:20000,p:1000,ex:true,d:'Little stars orbit your caravan.',pk:{grow:1.1,mag:1.1}},
+  {id:'ring_sabit',cat:'cincin',n:'Crescent Moon',v:'crescent',rp:20000,p:1000,ex:true,d:'Silver crescents circle your caravan.',pk:{kahfi:1.2,harta:.85}},
+  {id:'ring_ombak',cat:'cincin',n:'Emerald Wave',v:'wave',rp:15000,p:750,ex:true,d:'Emerald-green waves that keep rolling.',pk:{water:1.2,zam:1.15}},
+  {id:'ring_aurora',cat:'cincin',n:'Aurora Ring',v:'aurora',rp:20000,p:1000,ex:true,d:'A glowing ring of green and violet light.',pk:{steal:.8,dfire:.9}},
+  {id:'fort_besi',cat:'benteng',n:'Iron & Copper',v:{g:['#8d939b','#5a6068','#3a3e45'],s:'255,150,60',f:'#ffb070'},def:true,pk:{fortT:1.05}},
+  {id:'fort_perak',cat:'benteng',n:'Silver & Blue',v:{g:['#e3e9f0','#9eaabb','#5d6878'],s:'120,190,255',f:'#8ec5ff'},p:300,pk:{fortT:1.12}},
+  {id:'fort_batu',cat:'benteng',n:'Stone & Gold',v:{g:['#cdbb9c','#93806a','#5e5040'],s:'255,210,110',f:'#ffd27a'},p:300,pk:{fortT:1.1,fire:.95}},
+  {id:'fort_zamrud',cat:'benteng',n:'Glowing Emerald',v:{g:['#4a8f78','#24594a','#123a30'],s:'110,231,160',f:'#6ee7a0'},rp:20000,p:1000,ex:true,d:'Green walls with glowing seams.',pk:{fortT:1.25,water:1.05}},
+  {id:'fort_kristal',cat:'benteng',n:'Ice Crystal',v:{g:['#eef8ff','#a9d8f5','#5d9ac4'],s:'170,230,255',f:'#bfe9ff'},rp:20000,p:1000,ex:true,d:'Walls clear as ice with a pale blue glow.',pk:{fortT:1.3}},
+  {id:'fort_emasraja',cat:'benteng',n:'Royal Gold',v:{g:['#ffe08a','#c9962c','#7a5410'],s:'255,230,140',f:'#ffe08a'},rp:35000,p:1750,ex:true,d:'A gleaming golden fortress, the grandest of all.',pk:{fortT:1.5,fcost:4}},
+  {id:'fort_obsidian',cat:'benteng',n:'Lava Obsidian',v:{g:['#3a3440','#221d27','#0f0c12'],s:'255,90,40',f:'#ff7a3d'},rp:25000,p:1250,ex:true,d:'Black stone with glowing lava cracks.',pk:{fortT:1.3,fire:.88}},
+  {id:'fort_mawar',cat:'benteng',n:'Dusk Rose',v:{g:['#f6c6d4','#c47a92','#7a3d52'],s:'255,150,190',f:'#ffa0c4'},rp:20000,p:1000,ex:true,d:'Soft pink walls like the dusk sky.',pk:{fortT:1.25,zam:1.1}},
+  {id:'fort_safir',cat:'benteng',n:'Sea Sapphire',v:{g:['#a8c4f0','#3d63b0','#1a2f66'],s:'110,160,255',f:'#8fb4ff'},rp:25000,p:1250,ex:true,d:'Sapphire-blue walls with sparkling joints.',pk:{fortT:1.35}},
+  {id:'fort_gading',cat:'benteng',n:'White Ivory',v:{g:['#fbf6ea','#ddd2b8','#a8987a'],s:'255,240,200',f:'#fff1cc'},rp:20000,p:1000,ex:true,d:'Sturdy white ivory walls that need fewer materials.',pk:{fortT:1.25,fcost:4}},
+  {id:'fort_lembayung',cat:'benteng',n:'Twilight',v:{g:['#cfb6ee','#7d55b0','#3b2163'],s:'190,140,255',f:'#d0b0ff'},rp:25000,p:1250,ex:true,d:'Violet walls with a soft glow.',pk:{fortT:1.3,kahfi:1.08}},
+  {id:'mount_none',cat:'tunggangan',n:'On foot',v:null,def:true,d:'No mount.',pk:{turn:1.08}},
+  {id:'mount_donkey',cat:'tunggangan',n:'Donkey',v:'donkey',p:150,pk:{run:.6}},
+  {id:'mount_camel',cat:'tunggangan',n:'Camel',v:'camel',p:200,pk:{fire:.5,water:1.5}},
+  {id:'mount_mule',cat:'tunggangan',n:'Mule',v:'mule',p:250,pk:{dfire:.6,steal:.5}},
+  {id:'mount_horse',cat:'tunggangan',n:'Arabian Horse',v:'horse',p:300,pk:{spd:1.12}},
+  {id:'mount_camelw',cat:'tunggangan',n:'White Camel',v:'camelw',rp:25000,p:1250,ex:true,d:'A milk-white camel, the pride of every caravan.',pk:{fire:.5,water:1.5,mag:1.7}},
+  {id:'mount_horseb',cat:'tunggangan',n:'Black Horse',v:'horseb',rp:30000,p:1500,ex:true,d:'A proud jet-black horse.',pk:{spd:1.15,run:.75}},
+  {id:'mount_camelg',cat:'tunggangan',n:'Golden Camel',v:'camelg',rp:30000,p:1500,ex:true,d:'A golden-furred camel with a royal-blue saddle.',pk:{fire:.5,water:1.5,dinar:1.15}},
+  {id:'mount_camelb',cat:'tunggangan',n:'Black Camel',v:'camelb',rp:30000,p:1500,ex:true,d:'A proud black camel with a golden saddle.',pk:{fire:.5,dfire:.7,harta:.6}},
+  {id:'mount_horseg',cat:'tunggangan',n:'Silver Horse',v:'horseg',rp:35000,p:1750,ex:true,d:'A nimble silver horse with a violet saddle.',pk:{spd:1.12,turn:1.15,run:.85}},
+  {id:'mount_donkeyw',cat:'tunggangan',n:'Snow Donkey',v:'donkeyw',rp:20000,p:1000,ex:true,d:'A snow-white donkey with a turquoise saddle.',pk:{run:.55,kurma:1.4}},
+  {id:'trail_none',cat:'jejak',n:'No trail',v:null,def:true,pk:{turn:1.03}},
+  {id:'trail_debu',cat:'jejak',n:'Gold Dust',v:'gold',p:150,pk:{dinar:1.05}},
+  {id:'trail_bintang',cat:'jejak',n:'Stars',v:'star',p:250,pk:{kahfi:1.04}},
+  {id:'trail_kelopak',cat:'jejak',n:'Rose Petals',v:'petal',p:250,pk:{turn:1.05}},
+  {id:'trail_pelangi',cat:'jejak',n:'Rainbow Trail',v:'rainbow',rp:15000,p:750,ex:true,d:'Colorful sparks with every step.',pk:{grow:1.1,run:.92}},
+  {id:'trail_kunang',cat:'jejak',n:'Fireflies',v:'firefly',rp:10000,p:500,ex:true,d:'Little fireflies flutter behind you.',pk:{mag:1.15}},
+  {id:'trail_meteor',cat:'jejak',n:'Shooting Stars',v:'meteor',rp:20000,p:1000,ex:true,d:'Shooting-star streaks follow your steps.',pk:{spd:1.05,run:.92}},
+  {id:'trail_kupu',cat:'jejak',n:'Golden Butterflies',v:'butterfly',rp:20000,p:1000,ex:true,d:'Golden butterflies flutter behind the caravan.',pk:{turn:1.12,steal:.92}},
+  {id:'trail_pasir',cat:'jejak',n:'Golden Sand',v:'sand',rp:10000,p:500,ex:true,d:'Grains of golden sand drift behind you.',pk:{fire:.85,run:.95}},
+  {id:'trail_zaitun',cat:'jejak',n:'Olive Leaves',v:'leaf',rp:15000,p:750,ex:true,d:'Green olive leaves fall with every step.',pk:{water:1.12,grow:1.05}},
+  {id:'trail_salju',cat:'jejak',n:'Snowflakes',v:'snow',rp:15000,p:750,ex:true,d:'Soft snowflakes follow your steps.',pk:{spd:1.04,turn:1.08}}
 ];
 const CATS=[['eksklusif','✦ Premium'],['tunggangan','Mount'],['jubah','Robe'],['jenis','Headwear'],['penutup','Headwear color'],['kulit','Skin'],['janggut','Beard'],['bawaan','Item'],['lentera','Lantern light'],['cincin','Caravan ring'],['benteng','Wall'],['jejak','Trail']];
 // atribut pemimpin bawaan (gratis; sebagian terkunci sampai pencapaian tertentu) ikut dijual di toko
 const CATKEY={jubah:'robe',jenis:'head',penutup:'headc',kulit:'skin',janggut:'beard',bawaan:'item'};
 {const KC={robe:'jubah',head:'jenis',headc:'penutup',skin:'kulit',beard:'janggut',item:'bawaan'},base=[];
   for(const k in KC)OPT[k].forEach(([v,n])=>base.push({id:'base_'+k+'_'+String(v).replace('#',''),cat:KC[k],n,v,def:true,base:k}));SHOP.unshift(...base)}
+// keunggulan atribut pemimpin bawaan. Semua warna kulit sengaja diberi keunggulan yang sama: warna kulit tidak boleh menentukan kekuatan.
+const BASEPK={'robe:#6b4426':{fire:.95},'robe:#2a2730':{harta:.9},'robe:#ece6d8':{dfire:.94},'robe:#2f6b4a':{water:1.06},'robe:#2b4f7a':{steal:.94},'robe:#7a1f2b':{run:.95},
+  'head:sorban':{fire:.94},'head:peci':{kahfi:1.05},'head:ghutrah':{water:1.05},
+  'headc:#f1ead8':{kahfi:1.03},'headc:#24242c':{harta:.92},'headc:#2e7d5b':{water:1.04},'headc:#a83232':{dfire:.95},'headc:#d8c49a':{fire:.96},
+  'beard:1':{kahfi:1.03},'beard:0':{turn:1.03},'item:lantern':{mag:1.06},'item:torch':{fire:.9},'item:staff':{turn:1.06}};
+for(const it of SHOP)if(it.base&&!it.pk)it.pk=it.base==='skin'?{zam:1.05}:BASEPK[it.base+':'+it.v]||{};
+// ---------- keunggulan: digabung dari semua perlengkapan yang dipakai (hanya untuk kafilahmu sendiri) ----------
+const PKL={spd:'Speed',turn:'Turning',run:'Sprint cost',mag:'Light pickup reach',grow:'Growth from light',fire:'Desert fire damage',water:'Followers from springs',
+  dfire:'Dajjal fire damage',steal:"Ya'juj Ma'juj theft",harta:'Fake treasure loss',kahfi:'Al-Kahf protection time',fortT:'Wall of Dhul-Qarnayn time',kurma:'Date energy time',zam:'Followers from Zamzam water',dinar:'Dinar from journeys'};
+const PKCAP={spd:[1,1.25],turn:[1,1.35],run:[.4,1],mag:[1,2.2],grow:[1,1.35],fire:[.3,1],water:[1,2],dfire:[.35,1],steal:[.3,1],harta:[.3,1],kahfi:[1,1.6],fortT:[1,1.8],kurma:[1,1.8],zam:[1,1.6],dinar:[1,1.4]};
+function perkList(pk){return Object.entries(pk||{}).map(([k,v])=>k==='fcost'?`Wall needs only ${v} iron + ${v} copper`:`${PKL[k]} ${v>1?'+':'−'}${Math.round(Math.abs(v-1)*100)}%`)}
+function wornItems(){const out=[];for(const [c,k] of Object.entries(CATKEY)){const it=SHOP.find(i=>i.cat===c&&i.v===pcfg[k]&&(i.base||ST.owned[i.id]));if(it)out.push(it)}
+  for(const c of ['lentera','cincin','benteng','jejak','tunggangan']){const it=shopItem(ST.equip[c]);if(it)out.push(it)}return out}
+function calcPerks(){const o={};for(const it of wornItems())for(const [k,v] of Object.entries(it.pk||{})){if(k==='fcost')o.fcost=Math.min(o.fcost||5,v);else o[k]=(o[k]||1)*v}
+  for(const k in o){const c=PKCAP[k];if(c)o[k]=Math.min(c[1],Math.max(c[0],o[k]))}PK=o;return o}
 const itemLock=it=>it.base?lockOf(it.base,it.v):null;
 const picCache=new Map();
 function portrait(k,v){const cfg={...pcfg,[k]:v},key=JSON.stringify(cfg);if(picCache.has(key))return picCache.get(key);const sh=leaderSheet(cfg);if(!sh)return null;
@@ -1620,12 +1666,15 @@ if(ST.dinar===undefined){ST.dinar=150;ST.gift=1}
 ST.owned=ST.owned||{};ST.equip=ST.equip||{lentera:'lamp_emas',cincin:'ring_emas',benteng:'fort_besi',jejak:'trail_none'};if(!ST.equip.tunggangan)ST.equip.tunggangan='mount_none';
 for(const it of SHOP)if(it.def)ST.owned[it.id]=1;
 const shopItem=id=>SHOP.find(i=>i.id===id);
-const FXC={stars:'230,240,255',gold:'255,210,90',warm:'255,150,70',frost:'170,220,255',ruby:'255,80,110',pearl:'255,250,240',emerald:'110,231,160'};
-const RINGSW={rainbow:'rg-rainbow',fire:'rg-fire',double:'rg-double',spin:'rg-spin',orbit:'rg-orbit'};
+const FXC={stars:'230,240,255',gold:'255,210,90',warm:'255,150,70',frost:'170,220,255',ruby:'255,80,110',pearl:'255,250,240',emerald:'110,231,160',sapphire:'110,160,255',amethyst:'195,145,255',sand:'240,205,135',rose:'255,150,190'};
+const RINGSW={rainbow:'rg-rainbow',fire:'rg-fire',double:'rg-double',spin:'rg-spin',orbit:'rg-orbit',crescent:'rg-crescent',wave:'rg-wave',aurora:'rg-aurora'};
 function hsl2rgb(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};return `${f(0)},${f(8)},${f(4)}`}
 function lampCol(it,t){const v=it.v;if(v==='rainbow')return hsl2rgb((t*60)%360,.9,.65);
   if(v==='blueflame'){const f=.5+.5*Math.sin(t*13)*Math.sin(t*7.3);return `${Math.round(70+40*f)},${Math.round(140+40*f)},255`}
-  if(v==='dawn'){const f=.5+.5*Math.sin(t*1.2);return `255,${Math.round(150-40*f)},${Math.round(80+100*f)}`}return v}
+  if(v==='dawn'){const f=.5+.5*Math.sin(t*1.2);return `255,${Math.round(150-40*f)},${Math.round(80+100*f)}`}
+  if(v==='aurora'){const f=.5+.5*Math.sin(t*.9);return hsl2rgb(140+140*f,.8,.62)}
+  if(v==='ember'){const f=.5+.5*Math.sin(t*17)*Math.sin(t*5.1);return `255,${Math.round(110+50*f)},${Math.round(30+25*f)}`}
+  if(v==='starlight'){const f=.5+.5*Math.sin(t*6)*Math.sin(t*2.3);return `${Math.round(225+30*f)},${Math.round(232+23*f)},255`}return v}
 function ringDraw(g,x,y,rx,ry,lw,v,t,ph){
   if(v==='fire'){for(let i=0;i<3;i++){g.strokeStyle=`rgba(255,${120+i*50},${40+i*20},${.9-i*.25})`;g.lineWidth=lw*(1.8-i*.45)+Math.sin(t*14+i)*.8;g.beginPath();g.ellipse(x,y,rx+i*.6,ry+i*.3,0,0,TAU);g.stroke()}
     for(let i=0;i<6;i++){const a=i/6*TAU+t*1.5,f=(t*2+i*.37)%1;g.fillStyle=`rgba(255,${170-f*90},60,${1-f})`;g.beginPath();g.arc(x+Math.cos(a)*rx,y+Math.sin(a)*ry-f*rx*.6,lw*.7*(1-f)+.4,0,TAU);g.fill()}return}
@@ -1633,6 +1682,12 @@ function ringDraw(g,x,y,rx,ry,lw,v,t,ph){
     g.lineWidth=lw*.7;g.strokeStyle=`rgba(255,230,150,${.45+.55*p2})`;g.beginPath();g.ellipse(x,y,rx*1.28,ry*1.28,0,0,TAU);g.stroke();return}
   if(v==='spin'){g.lineWidth=lw;g.strokeStyle='rgba(90,168,255,.35)';g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();
     g.setLineDash([rx*.5,rx*.3]);g.lineDashOffset=-t*rx*2;g.strokeStyle='#8fd0ff';g.lineWidth=lw*1.1;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();g.setLineDash([]);return}
+  if(v==='crescent'){g.lineWidth=lw*.7;g.strokeStyle='rgba(220,228,240,.7)';g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();const b=Math.acos(.25),r=lw*1.7;
+    for(let i=0;i<3;i++){const a=i/3*TAU+t*1.1+ph;g.save();g.translate(x+Math.cos(a)*rx*1.12,y+Math.sin(a)*ry*1.12);g.rotate(a);g.fillStyle='rgba(236,242,255,.95)';
+      g.beginPath();g.arc(0,0,r,b,TAU-b,false);g.arc(r*.5,0,r,Math.PI+b,Math.PI-b,true);g.closePath();g.fill();g.restore()}return}
+  if(v==='wave'){g.lineWidth=lw;g.strokeStyle='rgba(110,231,160,.9)';g.beginPath();for(let i=0;i<=48;i++){const a=i/48*TAU,w=1+.09*Math.sin(a*6-t*4);g.lineTo(x+Math.cos(a)*rx*w,y+Math.sin(a)*ry*w)}g.stroke();
+    g.lineWidth=lw*.5;g.strokeStyle='rgba(190,255,220,.5)';g.beginPath();g.ellipse(x,y,rx*.86,ry*.86,0,0,TAU);g.stroke();return}
+  if(v==='aurora'){g.lineWidth=lw*1.1;for(let i=0;i<24;i++){const a0=i/24*TAU,a1=(i+1)/24*TAU,h=140+70*(1+Math.sin(a0*2+t*1.5));g.strokeStyle=`hsla(${h},85%,65%,.9)`;g.beginPath();g.ellipse(x,y,rx,ry,0,a0,a1+.02);g.stroke()}return}
   if(v==='orbit'){g.lineWidth=lw*.8;g.strokeStyle='rgba(242,193,78,.75)';g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();
     for(let i=0;i<4;i++){const a=i/4*TAU+t*1.6+ph;star(g,x+Math.cos(a)*rx*1.15,y+Math.sin(a)*ry*1.15,lw*1.3,'255,235,160',1)}return}
   g.strokeStyle=v==='rainbow'?`hsl(${(t*90+ph*60)%360},90%,65%)`:v;g.lineWidth=lw;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke()}
@@ -1692,6 +1747,7 @@ function shopUI(){
   else if(it.ex&&PAY.on){a.textContent=PAY.busy===it.id?'Waiting for payment…':`Buy Rp ${it.rp.toLocaleString('id-ID')}`;a.className='ex pay'}
   else if(ST.dinar>=it.p){a.innerHTML=`Buy ${coin}${it.p}`}
   else{a.innerHTML=`Need ${coin}${it.p}`;a.disabled=true}
+  {const pl=perkList(it.pk);$('shopPerk').textContent=pl.length?'Perks: '+pl.join(' · '):''}
   $('shopNote').textContent=lkS?`To unlock: ${lkS}.`:it.ex&&PAY.on&&!own?(it.d?it.d+' ':'')+'Pay with QRIS, GoPay, ShopeePay or bank transfer via Midtrans.':it.d?it.d:own?'':'Earn Dinar from your journey score, daily missions and badges.';
   if(picMiss)setTimeout(()=>{if(!$('shopBox').classList.contains('hidden'))shopUI()},400);
 }
@@ -1702,7 +1758,7 @@ $('shopAct').addEventListener('click',()=>{const it=shopSel;if(!it||itemLock(it)
   {const key=CATKEY[it.cat];if(key){pcfg[key]=it.v;saveCfg()}else ST.equip[it.cat]=it.id}
   drawPicks();saveST();shopUI()});
 const shopBox=$('shopBox');
-function openShop(){shopUI();shopBox.classList.remove('hidden');$('shopX').focus();shopPrev()}
+function openShop(){shopCat='eksklusif';shopSel=null;shopUI();shopBox.classList.remove('hidden');$('shopX').focus();shopPrev()}
 function closeShop(){if(shopBox.classList.contains('hidden'))return;shopBox.classList.add('hidden');$('shopBtn').focus()}
 $('shopBtn').addEventListener('click',openShop);$('shopX').addEventListener('click',closeShop);
 shopBox.addEventListener('click',e=>{if(e.target===shopBox)closeShop()});
@@ -1747,6 +1803,9 @@ function drawTrailPart(g,kind,x,y,age,t){const a=Math.max(0,1-age/1.2);
   else if(kind==='firefly'){const wx=x+Math.sin(age*6+y)*6,wy=y-age*14,tw=.5+.5*Math.sin(age*14+x);const gr=g.createRadialGradient(wx,wy,0,wx,wy,7);gr.addColorStop(0,`rgba(220,255,120,${a*tw})`);gr.addColorStop(1,'rgba(220,255,120,0)');g.fillStyle=gr;g.beginPath();g.arc(wx,wy,7,0,TAU);g.fill();g.fillStyle=`rgba(250,255,200,${a*tw})`;g.beginPath();g.arc(wx,wy,1.6,0,TAU);g.fill()}
   else if(kind==='meteor'){const L=16*(1-age*.6),gr=g.createLinearGradient(x,y,x+L,y-L*.5);gr.addColorStop(0,`rgba(255,250,220,${a})`);gr.addColorStop(1,'rgba(255,170,80,0)');g.strokeStyle=gr;g.lineWidth=2.6*(1-age*.5);g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+L,y-L*.5);g.stroke();g.lineCap='butt'}
   else if(kind==='butterfly'){const fl=Math.abs(Math.sin(age*18+x)),bx=x+Math.sin(age*3+y)*8,by=y-age*18;g.fillStyle=`rgba(255,205,90,${a})`;g.beginPath();g.ellipse(bx-2.6*fl,by,3.4*fl+.4,2.6,0,0,TAU);g.ellipse(bx+2.6*fl,by,3.4*fl+.4,2.6,0,0,TAU);g.fill();g.fillStyle=`rgba(120,70,20,${a})`;g.fillRect(bx-.5,by-2.5,1,5)}
+  else if(kind==='sand'){const sx=x+Math.sin(age*5+y)*4,sy=y+age*6;g.fillStyle=`rgba(240,205,135,${a})`;g.beginPath();g.arc(sx,sy,1.7*(1-age*.3),0,TAU);g.fill();g.fillStyle=`rgba(255,235,180,${a*.7})`;g.beginPath();g.arc(sx+3,sy-2,1.1,0,TAU);g.fill()}
+  else if(kind==='leaf'){g.fillStyle=`rgba(130,165,70,${a})`;g.save();g.translate(x+Math.sin(age*4+x)*5,y+age*8);g.rotate(age*3+y);g.beginPath();g.ellipse(0,0,5,2,0,0,TAU);g.fill();g.strokeStyle=`rgba(80,105,40,${a})`;g.lineWidth=.6;g.beginPath();g.moveTo(-4,0);g.lineTo(4,0);g.stroke();g.restore()}
+  else if(kind==='snow'){g.strokeStyle=`rgba(240,248,255,${a})`;g.lineWidth=1.1;g.save();g.translate(x+Math.sin(age*3+x)*6,y+age*10);g.rotate(age*1.5);const r=3.6*(1-age*.3);g.beginPath();for(let i=0;i<3;i++){const an=i*Math.PI/3;g.moveTo(Math.cos(an)*r,Math.sin(an)*r);g.lineTo(-Math.cos(an)*r,-Math.sin(an)*r)}g.stroke();g.restore()}
   else if(kind==='petal'){g.fillStyle=`rgba(255,140,180,${a})`;g.save();g.translate(x,y);g.rotate(age*4+x);g.beginPath();g.ellipse(0,0,4.5,2.4,0,0,TAU);g.fill();g.restore()}}
 function trailTick(dt,P){const tr=eq('jejak').v;if(!tr){trailParts.length=0;return}
   if((trailT-=dt)<=0){trailT=.045;const a=P.a+Math.PI;trailParts.push({x:P.x+Math.cos(a)*14+rnd(-6,6),y:P.y+Math.sin(a)*14+rnd(-6,6),t:0})}

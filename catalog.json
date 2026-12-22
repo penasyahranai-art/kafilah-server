@@ -29,6 +29,30 @@
   "cat": "jubah",
   "v": "#5c1020"
  },
+ "robe_safir": {
+  "n": "Biru Safir",
+  "rp": 20000,
+  "cat": "jubah",
+  "v": "#173a86"
+ },
+ "robe_kurma": {
+  "n": "Cokelat Kurma",
+  "rp": 15000,
+  "cat": "jubah",
+  "v": "#4a2a16"
+ },
+ "robe_zaitun": {
+  "n": "Hijau Zaitun",
+  "rp": 20000,
+  "cat": "jubah",
+  "v": "#4c5a22"
+ },
+ "robe_lembayung": {
+  "n": "Ungu Lembayung",
+  "rp": 25000,
+  "cat": "jubah",
+  "v": "#3e1f5e"
+ },
  "head_mutiara": {
   "n": "Mutiara",
   "rp": 10000,
@@ -52,6 +76,30 @@
   "rp": 15000,
   "cat": "penutup",
   "v": "#1f8a62"
+ },
+ "head_safir": {
+  "n": "Safir",
+  "rp": 15000,
+  "cat": "penutup",
+  "v": "#2a55c8"
+ },
+ "head_mawar": {
+  "n": "Mawar",
+  "rp": 10000,
+  "cat": "penutup",
+  "v": "#e07a9a"
+ },
+ "head_obsidian": {
+  "n": "Obsidian",
+  "rp": 15000,
+  "cat": "penutup",
+  "v": "#1b1722"
+ },
+ "head_pasir": {
+  "n": "Emas Pasir",
+  "rp": 10000,
+  "cat": "penutup",
+  "v": "#c9a265"
  },
  "lamp_bulan": {
   "n": "Cahaya Bulan",
@@ -83,6 +131,24 @@
   "cat": "lentera",
   "v": "255,246,215"
  },
+ "lamp_aurora": {
+  "n": "Cahaya Aurora",
+  "rp": 20000,
+  "cat": "lentera",
+  "v": "aurora"
+ },
+ "lamp_bara": {
+  "n": "Bara Api",
+  "rp": 15000,
+  "cat": "lentera",
+  "v": "ember"
+ },
+ "lamp_bintang": {
+  "n": "Cahaya Bintang",
+  "rp": 25000,
+  "cat": "lentera",
+  "v": "starlight"
+ },
  "ring_api": {
   "n": "Cincin Api",
   "rp": 15000,
@@ -106,6 +172,24 @@
   "rp": 20000,
   "cat": "cincin",
   "v": "orbit"
+ },
+ "ring_sabit": {
+  "n": "Bulan Sabit",
+  "rp": 20000,
+  "cat": "cincin",
+  "v": "crescent"
+ },
+ "ring_ombak": {
+  "n": "Ombak Zamrud",
+  "rp": 15000,
+  "cat": "cincin",
+  "v": "wave"
+ },
+ "ring_aurora": {
+  "n": "Lingkar Aurora",
+  "rp": 20000,
+  "cat": "cincin",
+  "v": "aurora"
  },
  "fort_zamrud": {
   "n": "Zamrud Bercahaya",
@@ -132,6 +216,21 @@
   "rp": 20000,
   "cat": "benteng"
  },
+ "fort_safir": {
+  "n": "Safir Laut",
+  "rp": 25000,
+  "cat": "benteng"
+ },
+ "fort_gading": {
+  "n": "Gading Putih",
+  "rp": 20000,
+  "cat": "benteng"
+ },
+ "fort_lembayung": {
+  "n": "Lembayung",
+  "rp": 25000,
+  "cat": "benteng"
+ },
  "mount_camelw": {
   "n": "Unta Putih",
   "rp": 25000,
@@ -143,6 +242,30 @@
   "rp": 30000,
   "cat": "tunggangan",
   "v": "horseb"
+ },
+ "mount_camelg": {
+  "n": "Unta Emas",
+  "rp": 30000,
+  "cat": "tunggangan",
+  "v": "camelg"
+ },
+ "mount_camelb": {
+  "n": "Unta Hitam",
+  "rp": 30000,
+  "cat": "tunggangan",
+  "v": "camelb"
+ },
+ "mount_horseg": {
+  "n": "Kuda Perak",
+  "rp": 35000,
+  "cat": "tunggangan",
+  "v": "horseg"
+ },
+ "mount_donkeyw": {
+  "n": "Keledai Salju",
+  "rp": 20000,
+  "cat": "tunggangan",
+  "v": "donkeyw"
  },
  "trail_pelangi": {
   "n": "Jejak Pelangi",
@@ -167,5 +290,23 @@
   "rp": 20000,
   "cat": "jejak",
   "v": "butterfly"
+ },
+ "trail_pasir": {
+  "n": "Pasir Emas",
+  "rp": 10000,
+  "cat": "jejak",
+  "v": "sand"
+ },
+ "trail_zaitun": {
+  "n": "Daun Zaitun",
+  "rp": 15000,
+  "cat": "jejak",
+  "v": "leaf"
+ },
+ "trail_salju": {
+  "n": "Kepingan Salju",
+  "rp": 15000,
+  "cat": "jejak",
+  "v": "snow"
  }
 }
