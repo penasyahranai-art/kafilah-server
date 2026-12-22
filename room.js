@@ -1,4 +1,5 @@
 'use strict';
+const pay = require('./pay');
 const S = require('./sim');
 const { TAU, clamp, rnd, angDiff, hazardAt, inSafe, safesNear, SAFES, swarmUnits, Car, hitsBody } = S;
 const { cleanChat } = require('./chat');
@@ -46,8 +47,19 @@ class Room {
     const hex = /^#[0-9a-f]{6}$/i, c = m.cfg && typeof m.cfg === 'object' ? m.cfg : {};
     car.cfg = { robe: hex.test(c.robe) ? c.robe : '#6b4426', head: ['sorban', 'peci', 'ghutrah'].includes(c.head) ? c.head : 'sorban', headc: hex.test(c.headc) ? c.headc : '#f1ead8', skin: hex.test(c.skin) ? c.skin : '#c98f62', beard: c.beard ? 1 : 0, item: ['lantern', 'torch', 'staff'].includes(c.item) ? c.item : 'lantern' };
     const id = s => typeof s === 'string' && /^[a-z_]{1,24}$/.test(s) ? s : undefined;
-    car.ring = id(m.ring); car.lamp = id(m.lamp); car.mountId = id(m.mount);
+    car.raw = { cfg: car.cfg, ring: id(m.ring), lamp: id(m.lamp), mountId: id(m.mount) };
+    if (m.pay && typeof m.pay === 'object') car.payId = { pid: String(m.pay.pid || '').slice(0, 8), sec: String(m.pay.sec || '').slice(0, 16) };
+    this.applyLook(car);
+    // periksa item eksklusif yang benar-benar dibayar (paling sering tiap 3 detik per pemain)
+    if (car.payId && pay.enabled()) this.refreshPaid(car);
   }
+  refreshPaid(car) {
+    const wait = (car.paidT || 0) + 3000 - Date.now();
+    if (wait > 0) { if (!car.paidTimer) car.paidTimer = setTimeout(() => { car.paidTimer = null; this.refreshPaid(car); }, wait); return; }
+    car.paidT = Date.now();
+    pay.ownedFor(car.payId).then(items => { car.paid = items; this.applyLook(car); if (this.humans.has(car.id)) this.sendAll(this.info(car)); });
+  }
+  applyLook(car) { const l = pay.filterLook(car.raw, car.paid); car.cfg = l.cfg; car.ring = l.ring; car.lamp = l.lamp; car.mountId = l.mountId; }
   leave(h) { this.humans.delete(h.car.id); for (const b of this.bots) if (b.ally === h.car.id) b.ally = 0; this.sendAll({ t: 'g', id: h.car.id }); }
   onMsg(h, m) {
     const c = h.car;

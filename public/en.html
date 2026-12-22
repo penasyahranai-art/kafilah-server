@@ -10,6 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>var PAY={on:false}</script>
 <meta name="description" content="Kafilah: lead your caravan through an endless desert, gather followers, and survive Dajjal and Ya'juj Ma'juj with other players.">
 
 <style>
@@ -304,7 +305,7 @@ body.tutmap #lb{opacity:.35}
   <div class="ib shopib">
     <div class="ibh"><h2 id="shopT">Skin shop</h2><span id="shopBal" class="bal"></span><button id="shopX" type="button" aria-label="Close">&times;</button></div>
     <div class="shopw">
-      <div class="shopL"><canvas id="shopPv" width="200" height="200" aria-label="Skin preview"></canvas><b id="shopName"></b><button id="shopAct" type="button"></button><small id="shopNote"></small></div>
+      <div class="shopL"><canvas id="shopPv" width="200" height="200" aria-label="Skin preview"></canvas><b id="shopName"></b><button id="shopAct" type="button"></button><small id="shopNote"></small><div id="payRow" hidden><button type="button" id="payCode">Purchase code</button><a href="kebijakan.html" target="_blank" rel="noopener">Terms &amp; policy</a></div></div>
       <div class="shopR"><div id="shopTabs" role="tablist"></div><div id="shopGrid"></div></div>
     </div>
   </div>
@@ -1552,59 +1553,59 @@ const SHOP=[
   {id:'robe_samudra',cat:'jubah',n:'Ocean Blue',v:'#1f3f8a',p:150},
   {id:'robe_pasir',cat:'jubah',n:'Desert Sand',v:'#b8925a',p:120},
   {id:'robe_delima',cat:'jubah',n:'Pomegranate Red',v:'#8a1d2e',p:150},
-  {id:'robe_malam',cat:'jubah',n:'Starry Night',v:'#16182e',p:750,ex:true,fx:'stars',d:'Tiny stars twinkle around your leader.'},
-  {id:'robe_sulam',cat:'jubah',n:'Gold-Embroidered Black',v:'#141210',p:1250,ex:true,fx:'gold',d:'Gold dust swirls around the robe.'},
-  {id:'robe_fajar',cat:'jubah',n:'Sunrise Orange',v:'#c2561f',p:750,ex:true,fx:'warm',d:'A warm glow like the rising sun.'},
-  {id:'robe_salju',cat:'jubah',n:'Snow White',v:'#eef0f4',p:1000,ex:true,fx:'frost',d:'Sparkling blue ice crystals drift slowly.'},
-  {id:'robe_marun',cat:'jubah',n:'Noble Maroon',v:'#5c1020',p:1250,ex:true,fx:'ruby',d:'Ruby sparks swirl all around.'},
+  {id:'robe_malam',cat:'jubah',n:'Starry Night',v:'#16182e',rp:15000,p:750,ex:true,fx:'stars',d:'Tiny stars twinkle around your leader.'},
+  {id:'robe_sulam',cat:'jubah',n:'Gold-Embroidered Black',v:'#141210',rp:25000,p:1250,ex:true,fx:'gold',d:'Gold dust swirls around the robe.'},
+  {id:'robe_fajar',cat:'jubah',n:'Sunrise Orange',v:'#c2561f',rp:15000,p:750,ex:true,fx:'warm',d:'A warm glow like the rising sun.'},
+  {id:'robe_salju',cat:'jubah',n:'Snow White',v:'#eef0f4',rp:20000,p:1000,ex:true,fx:'frost',d:'Sparkling blue ice crystals drift slowly.'},
+  {id:'robe_marun',cat:'jubah',n:'Noble Maroon',v:'#5c1020',rp:25000,p:1250,ex:true,fx:'ruby',d:'Ruby sparks swirl all around.'},
   {id:'head_emas',cat:'penutup',n:'Gold',v:'#d6a93c',p:200},
   {id:'head_langit',cat:'penutup',n:'Sky Blue',v:'#5a9ad8',p:120},
   {id:'head_ungu',cat:'penutup',n:'Purple',v:'#7a4f9e',p:120},
-  {id:'head_mutiara',cat:'penutup',n:'Pearl',v:'#f3efe6',p:500,ex:true,fx:'pearl',d:'Shimmering pearls above the head.'},
-  {id:'head_emasmurni',cat:'penutup',n:'Pure Gold',v:'#f0c040',p:750,ex:true,fx:'gold',d:'Golden headwear with a twinkling shine.'},
-  {id:'head_perak',cat:'penutup',n:'Shining Silver',v:'#c9d1db',p:500,ex:true,fx:'frost',d:'A cool, twinkling silver shine.'},
-  {id:'head_zamrud',cat:'penutup',n:'Emerald',v:'#1f8a62',p:750,ex:true,fx:'emerald',d:'An emerald sparkle above the head.'},
+  {id:'head_mutiara',cat:'penutup',n:'Pearl',v:'#f3efe6',rp:10000,p:500,ex:true,fx:'pearl',d:'Shimmering pearls above the head.'},
+  {id:'head_emasmurni',cat:'penutup',n:'Pure Gold',v:'#f0c040',rp:15000,p:750,ex:true,fx:'gold',d:'Golden headwear with a twinkling shine.'},
+  {id:'head_perak',cat:'penutup',n:'Shining Silver',v:'#c9d1db',rp:10000,p:500,ex:true,fx:'frost',d:'A cool, twinkling silver shine.'},
+  {id:'head_zamrud',cat:'penutup',n:'Emerald',v:'#1f8a62',rp:15000,p:750,ex:true,fx:'emerald',d:'An emerald sparkle above the head.'},
   {id:'lamp_emas',cat:'lentera',n:'Golden Light',v:'255,214,120',def:true},
   {id:'lamp_zamrud',cat:'lentera',n:'Emerald Light',v:'110,231,160',p:180},
   {id:'lamp_biru',cat:'lentera',n:'Blue Light',v:'120,180,255',p:180},
   {id:'lamp_mawar',cat:'lentera',n:'Rose Light',v:'255,140,190',p:180},
-  {id:'lamp_bulan',cat:'lentera',n:'Moonlight',v:'225,235,255',p:500,ex:true,big:true,d:'A soft silver light that reaches farther.'},
-  {id:'lamp_pelangi',cat:'lentera',n:'Rainbow Lantern',v:'rainbow',p:1000,ex:true,d:'The light slowly cycles through the rainbow.'},
-  {id:'lamp_apibiru',cat:'lentera',n:'Blue Flame',v:'blueflame',p:750,ex:true,d:'A blue glow that flickers like fire.'},
-  {id:'lamp_fajar',cat:'lentera',n:'Dawn Light',v:'dawn',p:750,ex:true,d:'Shifts from orange to pink, like the sky at dawn.'},
-  {id:'lamp_agung',cat:'lentera',n:'Grand Light',v:'255,246,215',p:1250,ex:true,big:true,d:'A warm white light with the widest reach.'},
+  {id:'lamp_bulan',cat:'lentera',n:'Moonlight',v:'225,235,255',rp:10000,p:500,ex:true,big:true,d:'A soft silver light that reaches farther.'},
+  {id:'lamp_pelangi',cat:'lentera',n:'Rainbow Lantern',v:'rainbow',rp:20000,p:1000,ex:true,d:'The light slowly cycles through the rainbow.'},
+  {id:'lamp_apibiru',cat:'lentera',n:'Blue Flame',v:'blueflame',rp:15000,p:750,ex:true,d:'A blue glow that flickers like fire.'},
+  {id:'lamp_fajar',cat:'lentera',n:'Dawn Light',v:'dawn',rp:15000,p:750,ex:true,d:'Shifts from orange to pink, like the sky at dawn.'},
+  {id:'lamp_agung',cat:'lentera',n:'Grand Light',v:'255,246,215',rp:25000,p:1250,ex:true,big:true,d:'A warm white light with the widest reach.'},
   {id:'ring_emas',cat:'cincin',n:'Gold',v:'#f2c14e',def:true},
   {id:'ring_zamrud',cat:'cincin',n:'Emerald',v:'#3fd39a',p:150},
   {id:'ring_biru',cat:'cincin',n:'Blue',v:'#5aa8ff',p:150},
   {id:'ring_putih',cat:'cincin',n:'White',v:'#f4f1ea',p:150},
   {id:'ring_pelangi',cat:'cincin',n:'Rainbow',v:'rainbow',p:400},
-  {id:'ring_api',cat:'cincin',n:'Ring of Fire',v:'fire',p:750,ex:true,d:'A blazing ring of flames.'},
-  {id:'ring_ganda',cat:'cincin',n:'Twin Gold',v:'double',p:500,ex:true,d:'Two golden rings that pulse in turn.'},
-  {id:'ring_putar',cat:'cincin',n:'Blue Vortex',v:'spin',p:750,ex:true,d:'A blue line that keeps spinning.'},
-  {id:'ring_orbit',cat:'cincin',n:'Orbiting Stars',v:'orbit',p:1000,ex:true,d:'Little stars orbit your caravan.'},
+  {id:'ring_api',cat:'cincin',n:'Ring of Fire',v:'fire',rp:15000,p:750,ex:true,d:'A blazing ring of flames.'},
+  {id:'ring_ganda',cat:'cincin',n:'Twin Gold',v:'double',rp:10000,p:500,ex:true,d:'Two golden rings that pulse in turn.'},
+  {id:'ring_putar',cat:'cincin',n:'Blue Vortex',v:'spin',rp:15000,p:750,ex:true,d:'A blue line that keeps spinning.'},
+  {id:'ring_orbit',cat:'cincin',n:'Orbiting Stars',v:'orbit',rp:20000,p:1000,ex:true,d:'Little stars orbit your caravan.'},
   {id:'fort_besi',cat:'benteng',n:'Iron & Copper',v:{g:['#8d939b','#5a6068','#3a3e45'],s:'255,150,60',f:'#ffb070'},def:true},
   {id:'fort_perak',cat:'benteng',n:'Silver & Blue',v:{g:['#e3e9f0','#9eaabb','#5d6878'],s:'120,190,255',f:'#8ec5ff'},p:300},
   {id:'fort_batu',cat:'benteng',n:'Stone & Gold',v:{g:['#cdbb9c','#93806a','#5e5040'],s:'255,210,110',f:'#ffd27a'},p:300},
-  {id:'fort_zamrud',cat:'benteng',n:'Glowing Emerald',v:{g:['#4a8f78','#24594a','#123a30'],s:'110,231,160',f:'#6ee7a0'},p:1000,ex:true,d:'Green walls with glowing seams.'},
-  {id:'fort_kristal',cat:'benteng',n:'Ice Crystal',v:{g:['#eef8ff','#a9d8f5','#5d9ac4'],s:'170,230,255',f:'#bfe9ff'},p:1000,ex:true,d:'Walls clear as ice with a pale blue glow.'},
-  {id:'fort_emasraja',cat:'benteng',n:'Royal Gold',v:{g:['#ffe08a','#c9962c','#7a5410'],s:'255,230,140',f:'#ffe08a'},p:1750,ex:true,d:'A gleaming golden fortress, the grandest of all.'},
-  {id:'fort_obsidian',cat:'benteng',n:'Lava Obsidian',v:{g:['#3a3440','#221d27','#0f0c12'],s:'255,90,40',f:'#ff7a3d'},p:1250,ex:true,d:'Black stone with glowing lava cracks.'},
-  {id:'fort_mawar',cat:'benteng',n:'Dusk Rose',v:{g:['#f6c6d4','#c47a92','#7a3d52'],s:'255,150,190',f:'#ffa0c4'},p:1000,ex:true,d:'Soft pink walls like the dusk sky.'},
+  {id:'fort_zamrud',cat:'benteng',n:'Glowing Emerald',v:{g:['#4a8f78','#24594a','#123a30'],s:'110,231,160',f:'#6ee7a0'},rp:20000,p:1000,ex:true,d:'Green walls with glowing seams.'},
+  {id:'fort_kristal',cat:'benteng',n:'Ice Crystal',v:{g:['#eef8ff','#a9d8f5','#5d9ac4'],s:'170,230,255',f:'#bfe9ff'},rp:20000,p:1000,ex:true,d:'Walls clear as ice with a pale blue glow.'},
+  {id:'fort_emasraja',cat:'benteng',n:'Royal Gold',v:{g:['#ffe08a','#c9962c','#7a5410'],s:'255,230,140',f:'#ffe08a'},rp:35000,p:1750,ex:true,d:'A gleaming golden fortress, the grandest of all.'},
+  {id:'fort_obsidian',cat:'benteng',n:'Lava Obsidian',v:{g:['#3a3440','#221d27','#0f0c12'],s:'255,90,40',f:'#ff7a3d'},rp:25000,p:1250,ex:true,d:'Black stone with glowing lava cracks.'},
+  {id:'fort_mawar',cat:'benteng',n:'Dusk Rose',v:{g:['#f6c6d4','#c47a92','#7a3d52'],s:'255,150,190',f:'#ffa0c4'},rp:20000,p:1000,ex:true,d:'Soft pink walls like the dusk sky.'},
   {id:'mount_none',cat:'tunggangan',n:'On foot',v:null,def:true,d:'No mount.'},
   {id:'mount_donkey',cat:'tunggangan',n:'Donkey',v:'donkey',p:150,d:'Steady pace: running drains followers 40% slower.'},
   {id:'mount_camel',cat:'tunggangan',n:'Camel',v:'camel',p:200,d:'Desert-born: fire burns 50% slower and springs add followers 50% faster.'},
   {id:'mount_mule',cat:'tunggangan',n:'Mule',v:'mule',p:250,d:"Tough: Dajjal's fire takes 40% fewer followers, and half of Ya'juj Ma'juj attacks fail to steal."},
   {id:'mount_horse',cat:'tunggangan',n:'Arabian Horse',v:'horse',p:300,d:'Swift: +12% speed.'},
-  {id:'mount_camelw',cat:'tunggangan',n:'White Camel',v:'camelw',p:1250,ex:true,d:'Desert-born light magnet: +70% light pickup range, fire burns 50% slower.'},
-  {id:'mount_horseb',cat:'tunggangan',n:'Black Horse',v:'horseb',p:1500,ex:true,d:'+15% speed and running costs 25% less.'},
+  {id:'mount_camelw',cat:'tunggangan',n:'White Camel',v:'camelw',rp:25000,p:1250,ex:true,d:'Desert-born light magnet: +70% light pickup range, fire burns 50% slower.'},
+  {id:'mount_horseb',cat:'tunggangan',n:'Black Horse',v:'horseb',rp:30000,p:1500,ex:true,d:'+15% speed and running costs 25% less.'},
   {id:'trail_none',cat:'jejak',n:'No trail',v:null,def:true},
   {id:'trail_debu',cat:'jejak',n:'Gold Dust',v:'gold',p:150},
   {id:'trail_bintang',cat:'jejak',n:'Stars',v:'star',p:250},
   {id:'trail_kelopak',cat:'jejak',n:'Rose Petals',v:'petal',p:250},
-  {id:'trail_pelangi',cat:'jejak',n:'Rainbow Trail',v:'rainbow',p:750,ex:true,d:'Colorful sparks with every step.'},
-  {id:'trail_kunang',cat:'jejak',n:'Fireflies',v:'firefly',p:500,ex:true,d:'Little fireflies flutter behind you.'},
-  {id:'trail_meteor',cat:'jejak',n:'Shooting Stars',v:'meteor',p:1000,ex:true,d:'Shooting-star streaks follow your steps.'},
-  {id:'trail_kupu',cat:'jejak',n:'Golden Butterflies',v:'butterfly',p:1000,ex:true,d:'Golden butterflies flutter behind the caravan.'}
+  {id:'trail_pelangi',cat:'jejak',n:'Rainbow Trail',v:'rainbow',rp:15000,p:750,ex:true,d:'Colorful sparks with every step.'},
+  {id:'trail_kunang',cat:'jejak',n:'Fireflies',v:'firefly',rp:10000,p:500,ex:true,d:'Little fireflies flutter behind you.'},
+  {id:'trail_meteor',cat:'jejak',n:'Shooting Stars',v:'meteor',rp:20000,p:1000,ex:true,d:'Shooting-star streaks follow your steps.'},
+  {id:'trail_kupu',cat:'jejak',n:'Golden Butterflies',v:'butterfly',rp:20000,p:1000,ex:true,d:'Golden butterflies flutter behind the caravan.'}
 ];
 const CATS=[['eksklusif','✦ Premium'],['tunggangan','Mount'],['jubah','Robe'],['jenis','Headwear'],['penutup','Headwear color'],['kulit','Skin'],['janggut','Beard'],['bawaan','Item'],['lentera','Lantern light'],['cincin','Caravan ring'],['benteng','Wall'],['jejak','Trail']];
 // atribut pemimpin bawaan (gratis; sebagian terkunci sampai pencapaian tertentu) ikut dijual di toko
@@ -1649,7 +1650,10 @@ function drawAura(g,x,y,D,fx,t,back){if(!fx[0]&&!fx[1])return;
 // warna jubah & penutup yang dibeli ikut muncul di pilihan "Atur pemimpin kafilah"
 function addOwnedColors(){for(const it of SHOP){if(!ST.owned[it.id])continue;const k=it.cat==='jubah'?'robe':it.cat==='penutup'?'headc':null;
   if(k&&!OPT[k].some(o=>o[0]===it.v))OPT[k].push([it.v,it.n])}}
-addOwnedColors();drawPicks();
+addOwnedColors();
+// warna jubah/penutup hasil beli baru dikenal setelah addOwnedColors, jadi pulihkan pilihan tersimpan sekarang
+try{const v=JSON.parse(localStorage.getItem('kafilah_leader')||'null');if(v)for(const k of ['robe','headc'])if(OPT[k].some(o=>o[0]===v[k]))pcfg[k]=v[k]}catch(e){}
+drawPicks();
 const eq=c=>shopItem(ST.equip[c]);
 function dinarAdd(n,why){if(!n)return;ST.dinar=(ST.dinar||0)+n;stDirty=true;shopCount();if(why)toast(`+${n} Dinar · ${why}`,'dn'+why,2500)}
 function shopCount(){$('shopCount').textContent=ST.dinar||0}
@@ -1677,7 +1681,7 @@ function shopUI(){
   $('shopGrid').innerHTML=list.map(it=>{const own=ST.owned[it.id],on=isEquipped(it);
     const lk=itemLock(it);
     const tag=lk?'<em class="lk">Locked</em>':on?'<em class="on">Equipped</em>':own?'<em>Owned</em>':it.ex?`<em class="ex">Premium</em>`:'';
-    const price=own?'':`<span class="pr">${coin}${it.p}</span>`;
+    const price=own?'':it.ex&&PAY.on?`<span class="rp">Rp ${it.rp.toLocaleString('id-ID')}</span>`:`<span class="pr">${coin}${it.p}</span>`;
     return `<button type="button" class="card${it.ex?' exc':''}${lk?' lkc':''}${shopSel===it?' sel':''}" data-id="${it.id}">${swatch(it)}<b>${it.n}</b><span class="row">${price}${tag}</span></button>`}).join('');
   const it=shopSel,own=ST.owned[it.id],on=isEquipped(it),a=$('shopAct');$('shopName').textContent=it.n;
   a.disabled=false;a.className='';
@@ -1685,15 +1689,16 @@ function shopUI(){
   if(lkS){a.textContent='Locked';a.disabled=true}
   else if(on){a.textContent='Equipped';a.disabled=true}
   else if(own){a.textContent='Equip'}
+  else if(it.ex&&PAY.on){a.textContent=PAY.busy===it.id?'Waiting for payment…':`Buy Rp ${it.rp.toLocaleString('id-ID')}`;a.className='ex pay'}
   else if(ST.dinar>=it.p){a.innerHTML=`Buy ${coin}${it.p}`}
   else{a.innerHTML=`Need ${coin}${it.p}`;a.disabled=true}
-  $('shopNote').textContent=lkS?`To unlock: ${lkS}.`:it.d?it.d:own?'':'Earn Dinar from your journey score, daily missions and badges.';
+  $('shopNote').textContent=lkS?`To unlock: ${lkS}.`:it.ex&&PAY.on&&!own?(it.d?it.d+' ':'')+'Pay with QRIS, GoPay, ShopeePay or bank transfer via Midtrans.':it.d?it.d:own?'':'Earn Dinar from your journey score, daily missions and badges.';
   if(picMiss)setTimeout(()=>{if(!$('shopBox').classList.contains('hidden'))shopUI()},400);
 }
 $('shopTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;shopCat=b.dataset.c;shopSel=null;shopUI()});
 $('shopGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;shopSel=shopItem(b.dataset.id);sfx.pop&&AU.c&&sfx.pop();shopUI()});
 $('shopAct').addEventListener('click',()=>{const it=shopSel;if(!it||itemLock(it))return;
-  if(!ST.owned[it.id]){if(ST.dinar<it.p)return;ST.dinar-=it.p;ST.owned[it.id]=1;addOwnedColors();toast(`${it.n} purchased!`,'buy',2500);if(AU.c)sfx.fanfare()}
+  if(!ST.owned[it.id]){if(it.ex&&PAY.on){PAY.buy(it);return}if(ST.dinar<it.p)return;ST.dinar-=it.p;ST.owned[it.id]=1;addOwnedColors();toast(`${it.n} purchased!`,'buy',2500);if(AU.c)sfx.fanfare()}
   {const key=CATKEY[it.cat];if(key){pcfg[key]=it.v;saveCfg()}else ST.equip[it.cat]=it.id}
   drawPicks();saveST();shopUI()});
 const shopBox=$('shopBox');
@@ -1932,7 +1937,7 @@ function netOffline(){const was=NETW.on;NETW.on=false;NETW.me=0;
     for(let i=0;i<12;i++){const b=new Kafilah(NAMES[i],0,0,COLORS[i],true,10);placeBot(b);bots.push(b)}
     const F=player||cam;fillOrbs(F.x,F.y,300);$('netInfo').textContent='';if(state==='play')toast('Lost connection to the server. Playing against the computer.','netoff',4000)}}
 function netConnect(){if(!NETW.url||NETW.ws)return;let ws;try{ws=new WebSocket(NETW.url)}catch(e){return}NETW.ws=ws;
-  ws.onopen=()=>{netSendMsg({t:'hello',v:1,n:($('name').value||'').slice(0,26),cfg:pcfg,ring:ST.equip.cincin,lamp:ST.equip.lentera,mount:ST.equip.tunggangan})};
+  ws.onopen=()=>{netSendMsg({t:'hello',v:1,n:($('name').value||'').slice(0,26),cfg:pcfg,ring:ST.equip.cincin,lamp:ST.equip.lentera,mount:ST.equip.tunggangan,pay:window.PAY&&PAY.who?PAY.who():undefined})};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(err){return}if(m&&typeof m==='object')try{netOnMsg(m)}catch(err){console.error(err)}};
   ws.onclose=()=>{NETW.ws=null;netOffline();setTimeout(netConnect,NETW.retry);NETW.retry=Math.min(60000,NETW.retry*2)};
   ws.onerror=()=>{}}
@@ -1942,7 +1947,7 @@ function netFlush(){if(!NETW.on)return;const P=state==='play'?player:null;
   netSendMsg({t:'st',s:st});
   if(NETW.eat.length){netSendMsg({t:'eat',ids:NETW.eat.splice(0,120)})}
   if(NETW.drops.length){netSendMsg({t:'drop',o:NETW.drops.splice(0,200)})}
-  if(NETW.lookDirty){NETW.lookDirty=false;netSendMsg({t:'look',n:(P?P.name:$('name').value||'').slice(0,26),cfg:pcfg,ring:ST.equip.cincin,lamp:ST.equip.lentera,mount:ST.equip.tunggangan})}}
+  if(NETW.lookDirty){NETW.lookDirty=false;netSendMsg({t:'look',n:(P?P.name:$('name').value||'').slice(0,26),cfg:pcfg,ring:ST.equip.cincin,lamp:ST.equip.lentera,mount:ST.equip.tunggangan,pay:window.PAY&&PAY.who?PAY.who():undefined})}}
 setInterval(netFlush,100);
 $('name').addEventListener('change',()=>{NETW.lookDirty=true});
 chatUI();
@@ -1962,9 +1967,112 @@ function qualTick(raw){if(document.hidden||raw>250)return;QUAL.ema+=(raw-QUAL.em
   if(state!=='play'||mapOpen){QUAL.t=0;return}QUAL.t+=raw;if((QUAL.cool-=raw)>0||QUAL.t<3000)return;
   if(QUAL.ema>1000/45&&QUAL.lv<2){QUAL.lv++;QUAL.dpr=QUAL.lv===1?1:.75;QUAL.cool=4000;resize()}}
 function frame(now){qualTick(now-last);const dt=clamp((now-last)/1000,0,.05);last=now;try{update(dt);ambTick(dt);render();hud(dt)}catch(err){console.error(err)}requestAnimationFrame(frame)}
+/* ---------- pembayaran Midtrans (hanya versi web) ----------
+   Item eksklusif dibayar dengan Rupiah. Server yang memastikan pembayaran lunas (bertanya langsung ke Midtrans),
+   lalu item terbuka. Pembelian terikat ke "kode pembelian" yang bisa dipakai memulihkan item di perangkat lain. */
+{
+const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>A[x&31]).join('');
+const LS={g(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const okId=m=>m&&/^[A-Z2-9]{8}$/.test(m.pid)&&/^[A-Z2-9]{16}$/.test(m.sec);
+let me=LS.g('kafilah_pay');if(!okId(me))me=null;
+PAY.who=()=>me;
+const ident=()=>{if(!me){me={pid:rnd(8),sec:rnd(16)};LS.s('kafilah_pay',me)}return me};
+const fmt=m=>'KFL-'+(m.pid+m.sec).match(/.{4}/g).join('-');
+const parse=s=>{const c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^KFL/,'');return c.length===24?{pid:c.slice(0,8),sec:c.slice(8)}:null};
+let pend=(LS.g('kafilah_pay_pending')||[]).filter(p=>p&&p.o&&Date.now()-p.t<2*864e5);const savePend=()=>LS.s('kafilah_pay_pending',pend);
+const EN=PAGE_LANG==='en';
+const errMsg=e=>EN?({403:'Purchase code not recognised.',409:'You already own this item.',429:'Too many requests, please wait a moment.',503:'Payments are not available right now.'}[e.code]||(e.code?'Payment could not be started. Please try again.':'Could not reach the server. Check your connection.')):e.message;
+async function api(p,b){let r;try{r=await fetch('/api/pay/'+p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...ident(),...b})}:{cache:'no-store'})}catch(x){throw new Error('Could not reach the server. Check your connection.')}
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.e||'Something went wrong. Please try again.');e.j=j;e.code=r.status;throw e}return j}
+const shopOpen=()=>!shopBox.classList.contains('hidden');
+// Jika pembayaran pernah aktif, jangan sempat membuka jual-beli item eksklusif dengan Dinar selagi server bangun.
+if(LS.g('kafilah_pay_on')){PAY.on=true;PAY.down=true}
+const DEFEQ={lentera:'lamp_emas',cincin:'ring_emas',benteng:'fort_besi',jejak:'trail_none',tunggangan:'mount_none'};
+// Cocokkan item eksklusif dengan catatan server: yang tidak dibayar dicabut.
+function reconcile(items){const ok=new Set(items||[]),gone=[];
+  for(const it of SHOP){if(!it.ex||!ST.owned[it.id]||ok.has(it.id))continue;delete ST.owned[it.id];gone.push(it);
+    const key=CATKEY[it.cat];
+    if(key){if(pcfg[key]===it.v)pcfg[key]=DEFAULT_CFG[key];if(OPT[key]&&!SHOP.some(b=>b.base===key&&b.v===it.v)){const i=OPT[key].findIndex(o=>o[0]===it.v);if(i>=0)OPT[key].splice(i,1)}}
+    else if(ST.equip[it.cat]===it.id)ST.equip[it.cat]=DEFEQ[it.cat]}
+  // sekali saja: item eksklusif yang dulu dibeli dengan Dinar (sebelum pembayaran Rupiah aktif) dikembalikan Dinarnya
+  if(!ST.exMig&&!LS.g('kafilah_exmig')){ST.exMig=1;LS.s('kafilah_exmig',1);const back=gone.reduce((a,i)=>a+(i.p||0),0);if(back){ST.dinar=(ST.dinar||0)+back;toast(`Exclusive items are now bought with Rupiah. ${back} Dinar refunded.`,'exmig',5000)}}
+  if(gone.length){saveCfg();drawPicks();shopCount();NETW.lookDirty=true;if(shopOpen())shopUI()}
+  saveST()}
+function grant(items,loud){const got=[];for(const k of items||[]){const it=shopItem(k);if(it&&!ST.owned[k]){ST.owned[k]=1;got.push(it)}}
+  if(got.length){addOwnedColors();drawPicks();saveST();NETW.lookDirty=true;if(shopOpen())shopUI();
+    if(loud){toast(`${got.map(i=>i.n).join(', ')} purchased. Thank you!`,'paid',3000);if(AU.c)sfx.fanfare()}}
+  return got}
+async function check(loud){if(!pend.length||!me)return null;let j;try{j=await api('check',{orders:pend.map(p=>p.o)})}catch(e){return null}
+  grant(j.items,loud);reconcile(j.items);
+  for(const p of pend)if(j.orders[p.o]==='failed'&&loud)toast('Payment was cancelled or has expired.','payf',3000);
+  pend=pend.filter(p=>j.orders[p.o]==='pending');savePend();
+  if(PAY.busy&&!pend.some(p=>p.i===PAY.busy)){PAY.busy=null;if(shopOpen())shopUI()}
+  return j}
+let pollT=0;function poll(){clearInterval(pollT);let n=0;pollT=setInterval(()=>{if(!pend.length||++n>180){clearInterval(pollT);return}check(true)},5000)}
+let snapP=null;
+function snapLoad(){return snapP||(snapP=new Promise((ok,no)=>{const s=document.createElement('script');s.src=PAY.snap;s.setAttribute('data-client-key',PAY.ck);
+  s.onload=()=>window.snap?ok(window.snap):no(new Error('The payment page failed to load.'));s.onerror=()=>{snapP=null;no(new Error('The payment page failed to load. Check your connection.'))};document.head.appendChild(s)}))}
+PAY.buy=async it=>{
+  if(PAY.down){toast('Connecting to the payment server… try again in a moment.','payd',3000);return}
+  if(PAY.busy===it.id){toast('Checking payment…','payc',1500);check(true);return}
+  if(PAY.busy){toast('Finish your previous payment first.','payb',2500);return}
+  PAY.busy=it.id;shopUI();toast('Preparing payment…','payp',1500);
+  let j,s;try{[j,s]=await Promise.all([api('order',{item:it.id}),snapLoad()])}
+  catch(e){PAY.busy=null;if(e.j&&e.j.owned)api('owned',{}).then(r=>grant(r.items,true)).catch(()=>{});else toast(errMsg(e),'payx',3500);if(shopOpen())shopUI();return}
+  pend.push({o:j.order,i:it.id,t:Date.now()});savePend();
+  const done=()=>{check(true);poll()};
+  try{s.pay(j.token,{onSuccess:done,onPending:()=>{toast('Waiting for payment. The item unlocks automatically once paid.','payw',4000);poll()},
+    onError:()=>{toast('Payment failed. Please try again.','paye',3000);PAY.busy=null;if(shopOpen())shopUI()},
+    onClose:()=>{PAY.busy=null;if(shopOpen())shopUI();done()}})}
+  catch(e){location.href=j.url}};
+// jendela kode pembelian
+const dlg=document.createElement('div');dlg.id='payDlg';dlg.className='hidden';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-labelledby','payT');
+dlg.innerHTML=`<div class="pbox"><b id="payT">Purchase code</b><p>Keep this code safe. It restores items you bought with Rupiah on another phone or browser.</p><code id="payC"></code><button type="button" id="payCopy">Copy code</button><label for="payIn">Restore from another code</label><input id="payIn" placeholder="KFL-XXXX-XXXX-…" autocomplete="off" spellcheck="false" maxlength="40"><div class="pbtn"><button type="button" id="payRes">Restore</button><button type="button" id="payX">Close</button></div><small id="payMsg" role="status"></small></div>`;
+document.body.appendChild(dlg);
+const pmsg=t=>{$('payMsg').textContent=t};
+function openDlg(){$('payC').textContent=fmt(ident());$('payIn').value='';pmsg('');dlg.classList.remove('hidden');$('payCopy').focus()}
+function closeDlg(){dlg.classList.add('hidden');$('payCode').focus()}
+$('payCode').addEventListener('click',openDlg);$('payX').addEventListener('click',closeDlg);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+dlg.addEventListener('keydown',e=>{e.stopPropagation();if(e.code==='Escape')closeDlg()});
+$('payCopy').addEventListener('click',()=>{const t=$('payC').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>pmsg('Code copied.'),()=>{const r=document.createRange();r.selectNodeContents($('payC'));getSelection().removeAllRanges();getSelection().addRange(r);pmsg('Press Ctrl+C to copy.')})});
+$('payRes').addEventListener('click',async()=>{const m=parse($('payIn').value);if(!m){pmsg('Invalid code. Example: KFL-ABCD-EFGH-…');return}
+  pmsg('Checking…');try{const j=await api('owned',m);me=m;LS.s('kafilah_pay',me);const got=grant(j.items,false);reconcile(j.items);NETW.lookDirty=true;$('payC').textContent=fmt(me);
+    pmsg(got.length?`Restored ${got.length} item(s): ${got.map(i=>i.n).join(', ')}.`:j.items.length?'Code applied. All items from this code are already on this device.':'Code applied, but no items have been bought with it yet.')}
+  catch(e){pmsg(errMsg(e))}});
+// aktifkan bila server sudah dihubungkan ke Midtrans
+if(PAY.on)$('payRow').hidden=false;
+fetch('/api/pay/config',{cache:'no-store'}).then(r=>r.json()).then(c=>{
+  if(!c.on){PAY.on=PAY.down=false;$('payRow').hidden=true;try{localStorage.removeItem('kafilah_pay_on')}catch(e){}if(shopOpen())shopUI();return}
+  Object.assign(PAY,{on:true,down:false,ck:c.ck,snap:c.snap,prod:c.prod});LS.s('kafilah_pay_on',1);$('payRow').hidden=false;
+  const q=new URLSearchParams(location.search).get('bayar');
+  if(q){if(/^KFL-[A-Z0-9-]{4,40}$/.test(q)&&!pend.some(p=>p.o===q)){pend.push({o:q,i:'',t:Date.now()});savePend()}try{const u=new URL(location.href);u.searchParams.delete('bayar');history.replaceState(null,'',u)}catch(e){}}
+  if(me){if(pend.length){check(true);poll()}else api('owned',{}).then(j=>{grant(j.items,false);reconcile(j.items)}).catch(e=>{if(e.code===403)reconcile([])})}
+  else reconcile([]);
+  if(shopOpen())shopUI()}).catch(()=>{});
+}
 requestAnimationFrame(frame);
 }
 </script>
+<style>
+#shopAct.pay{background:linear-gradient(90deg,#d7c4ff,#f2c14e);color:#1b1527}
+#payRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font:12px Rubik,sans-serif}
+#payRow[hidden]{display:none}
+#payRow button{background:none;border:0;color:#d7c4ff;text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0;min-height:32px}
+#payRow a{color:#a99f8c;padding:6px 0}
+#payDlg{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(8,6,14,.72);padding:16px}
+#payDlg.hidden{display:none}
+#payDlg .pbox{width:min(420px,100%);max-height:100%;overflow:auto;background:#1b1527;border:1px solid rgba(242,193,78,.35);border-radius:16px;padding:18px;color:#efe6d2;font:14px/1.45 Rubik,sans-serif;display:flex;flex-direction:column;gap:8px}
+#payDlg b{font-size:17px;color:#f2c14e}#payDlg p{margin:0;color:#cfc3aa}
+#payDlg code{display:block;padding:10px;border-radius:10px;background:rgba(255,255,255,.07);font:700 15px ui-monospace,monospace;letter-spacing:.5px;text-align:center;word-break:break-all;user-select:all;-webkit-user-select:all}
+#payDlg label{margin-top:6px;color:#cfc3aa;font-size:13px}
+#payDlg input{min-height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;padding:0 10px;font:15px ui-monospace,monospace}
+#payDlg button{min-height:42px;border-radius:10px;border:0;cursor:pointer;font:600 14px Rubik,sans-serif;background:rgba(255,255,255,.1);color:#efe6d2}
+#payDlg #payCopy,#payDlg #payRes{background:#f2c14e;color:#1b1527}
+#payDlg .pbtn{display:flex;gap:8px}#payDlg .pbtn button{flex:1}
+#payDlg button:focus-visible,#payDlg input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#payMsg{min-height:1.2em;color:#bff5d4}
+</style>
 <style>#installBtn{display:block;width:100%;margin-top:10px;min-height:44px;font:600 15px Rubik,sans-serif;color:#bff5d4;background:transparent;border:1px solid rgba(110,231,160,.5);border-radius:12px;cursor:pointer}#installBtn[hidden]{display:none}
 #sfxBtn{left:14px}#emoBtn{left:74px}#wallBtn{left:134px}
 body.playing.touch #sfxBtn{left:18px;bottom:108px}body.playing.touch #emoBtn{left:18px;bottom:170px}body.playing.touch #wallBtn{left:18px;bottom:232px}

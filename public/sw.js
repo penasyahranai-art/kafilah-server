@@ -14,6 +14,7 @@ const ASSETS=[
 "./icons/icon-512.png",
 "./icons/icon-maskable-512.png",
 "./index.html",
+"./kebijakan.html",
 "./manifest.webmanifest",
 "./sprites/dajjal.png",
 "./sprites/decor.png",

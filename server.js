@@ -5,6 +5,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
 const { Room, MAX_HUMANS } = require('./room');
+const pay = require('./pay'), { openStore } = require('./store');
 
 const PORT = +process.env.PORT || 8080, PUB = path.join(__dirname, 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.txt': 'text/plain' };
@@ -13,6 +14,13 @@ const rooms = []; let roomSeq = 1;
 const srv = http.createServer((req, res) => {
   let u = decodeURIComponent((req.url || '/').split('?')[0]);
   if (u === '/health') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ ok: true, rooms: rooms.length, players: rooms.reduce((a, r) => a + r.count, 0) })); }
+  if (u.startsWith('/api/pay/')) return pay.handle(req, res, u);
+  if (u === '/kebijakan.html') { // isi data penjual dari variabel lingkungan (SELLER_NAME, SELLER_EMAIL, SELLER_WA, SELLER_CITY)
+    const E = process.env, t = fs.readFileSync(path.join(PUB, 'kebijakan.html'), 'utf8'), esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const out = t.split('[NAMA LENGKAP / NAMA USAHA]').join(esc(E.SELLER_NAME || '[NAMA LENGKAP / NAMA USAHA]')).split('[EMAIL]').join(esc(E.SELLER_EMAIL || '[EMAIL]'))
+      .split('[NOMOR WHATSAPP]').join(esc(E.SELLER_WA || '[NOMOR WHATSAPP]')).split('[KOTA, PROVINSI]').join(esc(E.SELLER_CITY || '[KOTA, PROVINSI]')).split('[TANGGAL]').join(esc(E.SELLER_DATE || '22 Desember 2026'));
+    res.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' }); return res.end(out);
+  }
   if (u.endsWith('/')) u += 'index.html';
   const f = path.normalize(path.join(PUB, u)); if (!f.startsWith(PUB)) { res.writeHead(403); return res.end(); }
   fs.stat(f, (e, st) => {
@@ -48,4 +56,4 @@ setInterval(() => {
 // periksa koneksi yang mati
 setInterval(() => { for (const ws of wss.clients) { if (ws.alive === false) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 20000);
 wss.on('connection', ws => { ws.alive = true; ws.on('pong', () => { ws.alive = true; }); });
-srv.listen(PORT, () => console.log('Kafilah server on :' + PORT));
+pay.init(openStore).finally(() => srv.listen(PORT, () => console.log('Kafilah server on :' + PORT)));

@@ -1,0 +1,171 @@
+{
+ "robe_malam": {
+  "n": "Malam Bertabur",
+  "rp": 15000,
+  "cat": "jubah",
+  "v": "#16182e"
+ },
+ "robe_sulam": {
+  "n": "Hitam Sulam Emas",
+  "rp": 25000,
+  "cat": "jubah",
+  "v": "#141210"
+ },
+ "robe_fajar": {
+  "n": "Jingga Fajar",
+  "rp": 15000,
+  "cat": "jubah",
+  "v": "#c2561f"
+ },
+ "robe_salju": {
+  "n": "Putih Salju",
+  "rp": 20000,
+  "cat": "jubah",
+  "v": "#eef0f4"
+ },
+ "robe_marun": {
+  "n": "Marun Bangsawan",
+  "rp": 25000,
+  "cat": "jubah",
+  "v": "#5c1020"
+ },
+ "head_mutiara": {
+  "n": "Mutiara",
+  "rp": 10000,
+  "cat": "penutup",
+  "v": "#f3efe6"
+ },
+ "head_emasmurni": {
+  "n": "Emas Murni",
+  "rp": 15000,
+  "cat": "penutup",
+  "v": "#f0c040"
+ },
+ "head_perak": {
+  "n": "Perak Berkilau",
+  "rp": 10000,
+  "cat": "penutup",
+  "v": "#c9d1db"
+ },
+ "head_zamrud": {
+  "n": "Zamrud",
+  "rp": 15000,
+  "cat": "penutup",
+  "v": "#1f8a62"
+ },
+ "lamp_bulan": {
+  "n": "Cahaya Bulan",
+  "rp": 10000,
+  "cat": "lentera",
+  "v": "225,235,255"
+ },
+ "lamp_pelangi": {
+  "n": "Lentera Pelangi",
+  "rp": 20000,
+  "cat": "lentera",
+  "v": "rainbow"
+ },
+ "lamp_apibiru": {
+  "n": "Api Biru",
+  "rp": 15000,
+  "cat": "lentera",
+  "v": "blueflame"
+ },
+ "lamp_fajar": {
+  "n": "Cahaya Fajar",
+  "rp": 15000,
+  "cat": "lentera",
+  "v": "dawn"
+ },
+ "lamp_agung": {
+  "n": "Cahaya Agung",
+  "rp": 25000,
+  "cat": "lentera",
+  "v": "255,246,215"
+ },
+ "ring_api": {
+  "n": "Cincin Api",
+  "rp": 15000,
+  "cat": "cincin",
+  "v": "fire"
+ },
+ "ring_ganda": {
+  "n": "Ganda Emas",
+  "rp": 10000,
+  "cat": "cincin",
+  "v": "double"
+ },
+ "ring_putar": {
+  "n": "Pusaran Biru",
+  "rp": 15000,
+  "cat": "cincin",
+  "v": "spin"
+ },
+ "ring_orbit": {
+  "n": "Bintang Mengorbit",
+  "rp": 20000,
+  "cat": "cincin",
+  "v": "orbit"
+ },
+ "fort_zamrud": {
+  "n": "Zamrud Bercahaya",
+  "rp": 20000,
+  "cat": "benteng"
+ },
+ "fort_kristal": {
+  "n": "Kristal Es",
+  "rp": 20000,
+  "cat": "benteng"
+ },
+ "fort_emasraja": {
+  "n": "Emas Raja",
+  "rp": 35000,
+  "cat": "benteng"
+ },
+ "fort_obsidian": {
+  "n": "Obsidian Lava",
+  "rp": 25000,
+  "cat": "benteng"
+ },
+ "fort_mawar": {
+  "n": "Mawar Senja",
+  "rp": 20000,
+  "cat": "benteng"
+ },
+ "mount_camelw": {
+  "n": "Unta Putih",
+  "rp": 25000,
+  "cat": "tunggangan",
+  "v": "camelw"
+ },
+ "mount_horseb": {
+  "n": "Kuda Hitam",
+  "rp": 30000,
+  "cat": "tunggangan",
+  "v": "horseb"
+ },
+ "trail_pelangi": {
+  "n": "Jejak Pelangi",
+  "rp": 15000,
+  "cat": "jejak",
+  "v": "rainbow"
+ },
+ "trail_kunang": {
+  "n": "Kunang-kunang",
+  "rp": 10000,
+  "cat": "jejak",
+  "v": "firefly"
+ },
+ "trail_meteor": {
+  "n": "Bintang Jatuh",
+  "rp": 20000,
+  "cat": "jejak",
+  "v": "meteor"
+ },
+ "trail_kupu": {
+  "n": "Kupu-kupu Emas",
+  "rp": 20000,
+  "cat": "jejak",
+  "v": "butterfly"
+ }
+}
