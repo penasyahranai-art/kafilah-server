@@ -75,6 +75,36 @@ try{var __ql=new URLSearchParams(location.search).get('lang'),__wl=LANG_PAGE[__q
 #boost.on{background:rgba(242,193,78,.45)}
 @media(max-width:640px){#stats{font-size:13px;min-width:0;padding:8px 10px}#lb{font-size:12px;min-width:130px;padding:8px 10px}#banner{top:120px}}
 </style>
+<style>
+#fsBtn{position:fixed;right:14px;bottom:14px;z-index:7;width:46px;height:46px;border-radius:12px;border:1px solid rgba(242,193,78,.45);background:rgba(18,15,28,.85);color:#ffe7a8;display:none;place-items:center;cursor:pointer;padding:0}
+#fsBtn svg{width:24px;height:24px}#fsBtn .out{display:none}body.fs #fsBtn .in{display:none}body.fs #fsBtn .out{display:block}
+#fsBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body.fsok #fsBtn{display:grid}
+body.playing #fsBtn{top:8px;bottom:auto;right:auto;left:50%;transform:translateX(-50%);width:40px;height:40px;opacity:.85}
+body.playing.fs #fsBtn{opacity:.55}
+@media(max-height:330px){
+  #stats{top:4px;left:4px;padding:4px 8px;font-size:11px;line-height:1.3;border-radius:10px}#stats .kh{margin-top:1px;font-size:11px;gap:4px}#kbar{gap:2px}#kbar i{width:7px;height:7px}
+  #sEvent,#sProt,#sSafe{margin-top:0;font-size:11px}
+  #lb{top:4px;right:4px;padding:4px 8px;min-width:118px;font-size:11px;line-height:1.3;border-radius:10px}
+  #banner{top:36px}#banner .t{font-size:16px}#banner .s{font-size:11px}body.touch #banner{top:40px}
+  #illu{transform:translate(-50%,40px);font-size:12px}
+  #boost{width:50px;height:50px;left:8px;bottom:8px;font-size:12px}
+  body.playing.touch #mur{left:64px;bottom:10px;width:38px;height:38px}
+  body.playing.touch #sfxBtn{left:108px!important;bottom:10px!important;width:38px;height:38px}
+  body.playing.touch #emoBtn{left:152px!important;bottom:10px!important;width:38px;height:38px}
+  body.playing.touch #wallBtn{left:196px!important;bottom:10px!important;width:38px;height:38px}
+  #sfxBtn svg,#emoBtn svg,#wallBtn svg{width:20px;height:20px}
+  body.playing #fsBtn{top:4px;width:34px;height:34px}#fsBtn svg{width:20px;height:20px}
+  #chatLog{top:auto;bottom:54px;font-size:11px;width:min(260px,32vw);gap:2px}#chatLog .cl:nth-last-child(n+3){display:none}
+  #sDay{display:none}.nm>span:first-child{display:none}
+  #tut{padding:4px 8px;bottom:6px}#tut p{font-size:11px;margin:2px 0}
+  body.playing #toast{bottom:56px;font-size:12px}
+  #emoMenu button{min-height:30px;padding:2px 8px;font-size:12px}
+  #banner .s{display:none}body.playing #toast{bottom:8px!important;left:50%;font-size:11px;padding:4px 10px}
+  #menu{padding:4px 12px 4px!important}.card h1{font-size:24px!important;margin:0 0 2px!important}.card h1+.sub{display:none}
+  #custBtn{min-height:40px!important;margin-top:4px!important}#play{margin-top:4px!important;padding:8px 18px!important}.two #misBtn{min-height:40px!important}
+}
+</style>
 <canvas id="c"></canvas>
 <div id="stats" class="hud hidden">
   <div><b id="sFoll">10</b> followers · Score <b id="sScore">0</b></div>
@@ -200,6 +230,7 @@ body.tutmap #lb{opacity:.35}
 <button id="sfxBtn" type="button" aria-label="Sound effects" aria-pressed="true" title="Sound effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wav" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="xx" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 <button id="emoBtn" type="button" aria-label="Emote" aria-expanded="false" aria-haspopup="true" title="Emotes (keys 1-6)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="currentColor"/><circle cx="8.5" cy="11" r="1.3" fill="#1b1626"/><circle cx="12" cy="11" r="1.3" fill="#1b1626"/><circle cx="15.5" cy="11" r="1.3" fill="#1b1626"/></svg></button>
 <div id="emoMenu" class="hidden" role="menu"></div>
+<button id="fsBtn" type="button" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button id="wallBtn" type="button" aria-label="Build the Wall of Dhul-Qarnayn" title="Build the Wall of Dhul-Qarnayn (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8v4H3zM13 6h8v4h-8zM3 12h4v4H3zM9 12h6v4H9zM17 12h4v4h-4zM3 18h8v3H3zM13 18h8v3h-8z" fill="currentColor"/></svg></button>
 <div id="chatLog" class="hud" aria-live="polite"></div>
 <div id="story" class="hidden" role="status"><p id="storyText"></p><small>Based on the hadith in Sahih Muslim no. 2937</small></div>
@@ -530,6 +561,16 @@ const coarse=matchMedia('(pointer:coarse)').matches;if(coarse)document.body.clas
 let portraitLock=false;
 function checkOrient(){portraitLock=coarse&&innerHeight>innerWidth;$('rotate').classList.toggle('hidden',!portraitLock)}
 addEventListener('resize',checkOrient);addEventListener('orientationchange',()=>setTimeout(checkOrient,150));checkOrient();
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const fsCan=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+function fsUI(){document.body.classList.toggle('fs',!!fsEl());document.body.classList.toggle('fsok',coarse&&fsCan());const b=$('fsBtn');if(b){const t=fsEl()?'Exit fullscreen':'Fullscreen';b.setAttribute('aria-label',t);b.title=t}}
+function fsToggle(){try{if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen,p=f.call(el,{navigationUI:'hide'});
+  (p&&p.then?p:Promise.resolve()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+$('fsBtn').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();fsToggle()});
+$('fsBtn').addEventListener('pointerdown',e=>e.stopPropagation());
+for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{fsUI();setTimeout(resize,60)});
+fsUI();
 function goLandscape(){if(!coarse)return;try{const el=document.documentElement,p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):null;
   (p&&p.then?p:Promise.resolve()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
 
@@ -609,7 +650,7 @@ function gameOver(reason){
   const t=Math.floor(gameT);
   $('result').innerHTML=`<div class="why"></div><div>Score <b>${sc}</b> · Most followers <b>${Math.floor(maxLen)}</b> · Survived <b>${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</b></div><div style="color:#a99f8c;font-size:14px">Best: ${best}</div>`;
   $('result').querySelector('.why').textContent=reason;
-  {const earn=Math.max(1,Math.floor(sc/100*mst('dinar',1)));dinarAdd(earn);saveST();$('result').insertAdjacentHTML('beforeend',`<div class="earn">+${earn} Dinar for the skin shop</div>`)}
+  {const earn=Math.max(1,Math.floor(sc/100*mst('dinar',1)));dinarAdd(earn);saveST();$('result').insertAdjacentHTML('beforeend',`<div class="earn">Journey reward: +${earn} Dinar</div>`)}
   $('play').textContent='Play Again';
   player=null;state='dead';dajjal=null;illusion=false;
   $('menu').classList.remove('hidden');$('stats').classList.add('hidden');$('lb').classList.add('hidden');bb.classList.add('hidden');$('illu').classList.add('hidden');mb.classList.remove('touch');murSave();
@@ -686,7 +727,7 @@ function update(dt){
   for(const A of K){if(!A.alive||A.spawnT>0||A.remote)continue;A.safe=inSafe(A.x,A.y);for(const B of K){
     if(A===B||!B.alive||B.spawnT>0)continue;
     if(A.safe)break; // di Makkah/Madinah: tabrakan tidak menghancurkan
-    if(A===P&&tutHold())break; // tutorial: pemain baru belum bisa hancur karena tabrakan
+    if(A===P&&tutGuard())break; // tutorial: perlindungan tabrakan hanya 15 detik pertama
     if(A===P&&fort)break; // Dinding Zulqarnain: kafilahmu tidak hancur karena tabrakan
     if(friends(A,B))continue; // sekutu tidak saling menghancurkan
     if(B.remote&&(B.fort||B.safe))continue; // pemain lain sedang terlindung
@@ -790,7 +831,7 @@ function update(dt){
     if(pendingDeath){gameOver(pendingDeath);return}
     gameTick(dt,P);
     const f=Math.min(1,dt*6);cam.x+=(P.x-cam.x)*f;cam.y+=(P.y-cam.y)*f;
-    const zt=clamp(1.08-P.len*.0013,.55,1.08)*clamp(Math.min(W,H)/720,.62,1);cam.z+=(zt-cam.z)*Math.min(1,dt*2);
+    const zt=clamp(1.08-P.len*.0013,.55,1.08)*clamp(Math.min(W,H)/720,H<330?.5:.62,1);cam.z+=(zt-cam.z)*Math.min(1,dt*2);
   }else{cam.x+=Math.cos(menuT*.07)*40*dt;cam.y+=Math.sin(menuT*.05)*40*dt;cam.z+=(clamp(Math.min(W,H)/720,.62,1)-cam.z)*dt}
   if(chunks.size>500)for(const [k] of chunks){const [a,b]=k.split(',').map(Number);if(Math.abs(a*CH-F.x)>4500||Math.abs(b*CH-F.y)>4500)chunks.delete(k)}
 }
@@ -1023,7 +1064,7 @@ const ICON={
 let nearSafe=null,nearT=0;
 function findNearSafe(F){let best=null,bd=Infinity;for(const z of SAFES){const d=(z.x-F.x)**2+(z.y-F.y)**2;if(d<bd){bd=d;best=z}}return best}
 function drawMinimap(){
-  const sm=W<640||H<500,MR=H<500?50:sm?60:84,mx=W-MR-(H<500?10:14),my=H-MR-(H<500?10:14),R=2600,F=player;
+  const sm=W<640||H<500,MR=H<330?36:H<500?50:sm?60:84,mx=W-MR-(H<330?6:H<500?10:14),my=H-MR-(H<330?6:H<500?10:14),R=2600,F=player;
   if((nearT-=1/60)<=0){nearT=.5;nearSafe=findNearSafe(F)}
   // keterangan (disembunyikan di layar pendek; penjelasan ada di Info)
   if(H>=500){
@@ -1237,12 +1278,14 @@ let tut=null;
 function tutShow(){if(!tut)return;$('tutStep').textContent=`Step ${tut.step+1}/${TUT.length}`;$('tutText').textContent=TUT[tut.step]();$('tut').classList.remove('hidden');
   bb.classList.toggle('pulse',tut.step===2);document.body.classList.toggle('tutmap',tut.step===4)}
 function tutStart(){if(ST.total.tutorial){tut=null;$('tut').classList.add('hidden');return}
-  tut={step:ST.tutStep||0,t:0,dist:0,orbs:0,boost:0,lx:player.x,ly:player.y};tutShow();if(tut.step===5)spawnSwarm(true)}
+  tut={step:ST.tutStep||0,t:0,all:0,dist:0,orbs:0,boost:0,lx:player.x,ly:player.y};tutShow();if(tut.step===5)spawnSwarm(true)}
 function tutNext(){tut.step++;tut.t=0;ST.tutStep=tut.step;stDirty=true;sfx.next();if(tut.step===5)spawnSwarm(true);if(tut.step>=TUT.length)tutDone(true);else tutShow()}
 function tutDone(passed){tut=null;ST.total.tutorial=1;ST.tutStep=0;$('tut').classList.add('hidden');bb.classList.remove('pulse');document.body.classList.remove('tutmap');
   if(passed){banner('Tutorial complete!','Good luck. Check your daily missions on the main screen.');award('first')}nextType='dajjal';nextEvent=45;saveST()}
 function tutHold(){return !!tut&&tut.step<5}
-function tutTick(dt,P){if(!tut)return;tut.t+=dt;const s=tut.step;
+const TUT_GUARD=15;function tutGuard(){return tutHold()&&tut.all<TUT_GUARD}
+function tutTick(dt,P){if(!tut)return;tut.t+=dt;const g0=tut.all<TUT_GUARD;tut.all+=dt;if(g0&&tut.all>=TUT_GUARD&&tut.step<5)toast('Practice protection is over: careful not to crash into other caravans!','tutg',3500);const s=tut.step;
+  if(s<3&&tut.t>25){tutNext();return}
   if(s===0){tut.dist+=Math.hypot(P.x-tut.lx,P.y-tut.ly);tut.lx=P.x;tut.ly=P.y;if(tut.dist>700)tutNext()}
   else if(s===2){if(P.boost&&P.len>6)tut.boost+=dt;if(tut.boost>1)tutNext()}
   else if((s===3||s===4)&&tut.t>7)tutNext()}
@@ -1985,7 +2028,7 @@ function netOnMsg(m){
 // obrolan pemain lain bisa dimatikan (juga mengikuti pengaturan CrazyGames bila ada)
 let chatOthers=true;try{chatOthers=localStorage.getItem('kafilah_chat')!=='off'}catch(e){}
 function chatShown(){try{if(typeof CG!=='undefined'&&CG&&CG.game&&CG.game.settings&&CG.game.settings.disableChat)return false}catch(e){}return chatOthers}
-function netOnline(m){NETW.on=true;NETW.me=m.id|0;NETW.retry=3000;
+function netOnline(m){NETW.on=true;NETW.me=m.id|0;NETW.retry=3000;if(player&&player.alive)player.spawnT=Math.max(player.spawnT,3.5);
   for(const k of NET.map.values()){const i=bots.indexOf(k);if(i>=0)bots.splice(i,1)}NET.map.clear();
   bots=bots.filter(b=>b.netId);orbs=[];NETW.orbMap.clear();swarm=[];swarmT=-1;fireballs=[];if(dajjal&&!dajjal.netId)dajjal=null;
   if(Array.isArray(m.sea)){NETW.phLock=true;netSea(m.sea);NETW.phLock=false;if(m.sea[3]&&!player)SEA.phase=m.sea[3]}
