@@ -433,7 +433,7 @@ const $=id=>document.getElementById(id);
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const angDiff=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
 let W=0,H=0,DPR=1;
-function resize(){DPR=QUAL.dpr||Math.min(devicePixelRatio||1,2);vigC=null;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px'}
+function resize(){DPR=QUAL.dpr||Math.min(devicePixelRatio||1,window.__coarse?1.5:2);vigC=null;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px'}
 addEventListener('resize',resize);resize();
 
 /* ---------- dunia prosedural ---------- */
@@ -557,7 +557,7 @@ addEventListener('keyup',e=>{if(e.code==='Space')boostKey=false});
 const bb=$('boost');
 bb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();boostTouch=true;bb.classList.add('on')});
 for(const ev of['pointerup','pointercancel','pointerleave'])bb.addEventListener(ev,()=>{boostTouch=false;bb.classList.remove('on')});
-const coarse=matchMedia('(pointer:coarse)').matches;if(coarse)document.body.classList.add('touch');
+const coarse=matchMedia('(pointer:coarse)').matches;if(coarse)document.body.classList.add('touch');window.__coarse=coarse;resize();
 let portraitLock=false;
 function checkOrient(){portraitLock=coarse&&innerHeight>innerWidth;$('rotate').classList.toggle('hidden',!portraitLock)}
 addEventListener('resize',checkOrient);addEventListener('orientationchange',()=>setTimeout(checkOrient,150));checkOrient();
@@ -1555,12 +1555,13 @@ function drawStorm(t){const k=stormK();if(k<=0||!player)return;
   for(const s of STREAKS){const x=((s.x*W+t*520*s.s)%(W+120))-60,y=((s.y*H+t*90*s.s)%(H+40))-20;ctx.moveTo(x,y);ctx.lineTo(x-s.l,y-s.l*.18)}ctx.stroke()}
 
 /* ---------- 17. joystick virtual & peta besar ---------- */
-let ctrlMode='swipe';try{ctrlMode=localStorage.getItem('kafilah_ctrl')||'swipe'}catch(e){}
+let ctrlMode='joy';try{ctrlMode=localStorage.getItem('kafilah_ctrl2')||'joy'}catch(e){}
 let joy=null,joyAngle=null;
 function ctrlUI(){for(const b of document.querySelectorAll('#ctrlPick button'))b.setAttribute('aria-pressed',b.dataset.v===ctrlMode)}
-$('ctrlPick').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;ctrlMode=b.dataset.v;try{localStorage.setItem('kafilah_ctrl',ctrlMode)}catch(err){}ctrlUI();joyAngle=null});
+$('ctrlPick').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;ctrlMode=b.dataset.v;try{localStorage.setItem('kafilah_ctrl2',ctrlMode)}catch(err){}ctrlUI();joyAngle=null});
 ctrlUI();
-const useJoy=()=>coarse&&ctrlMode==='joy';
+let touchSeen=false;addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchSeen=true},true);
+const useJoy=()=>(coarse||touchSeen)&&ctrlMode==='joy';
 let mm={x:0,y:0,r:0};
 cv.addEventListener('pointerdown',e=>{
   if(state!=='play')return;
@@ -1570,8 +1571,8 @@ cv.addEventListener('pointermove',e=>{if(joy&&e.pointerId===joy.id){joy.x=e.clie
 for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{if(joy&&e.pointerId===joy.id)joy=null});
 function drawJoy(){if(!useJoy()||state!=='play')return;const R=54;
   if(joy){const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy),k=d>R?R/d:1;
-    ctx.fillStyle='rgba(18,15,28,.35)';circle(joy.ox,joy.oy,R);ctx.fill();ctx.strokeStyle='rgba(242,193,78,.6)';ctx.lineWidth=2;ctx.stroke();
-    ctx.fillStyle='rgba(242,193,78,.75)';circle(joy.ox+dx*k,joy.oy+dy*k,24);ctx.fill()}
+    ctx.fillStyle='rgba(18,15,28,.5)';circle(joy.ox,joy.oy,R);ctx.fill();ctx.strokeStyle='rgba(242,193,78,.85)';ctx.lineWidth=3;ctx.stroke();
+    ctx.fillStyle='rgba(242,193,78,.9)';circle(joy.ox+dx*k,joy.oy+dy*k,24);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;ctx.stroke()}
   else if(joyAngle===null){ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='13px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText('Touch and drag anywhere to steer',W/2,H-90)}}
 let mapOpen=false,mapAt=0;const mb2=$('mapBox'),mc=$('bigMap');
 function openMap(){if(!player)return;mapOpen=true;mapAt=performance.now();mb2.classList.remove('hidden');drawBigMap();$('mapX').focus()}
@@ -2065,10 +2066,11 @@ $('langPick').addEventListener('click',e=>{const b=e.target.closest('button[data
 for(const b of document.querySelectorAll('#langPick button[data-l]'))b.setAttribute('aria-pressed',String(b.dataset.l===PAGE_LANG));
 
 let last=performance.now();
-function qualTick(raw){if(document.hidden||raw>250)return;QUAL.ema+=(raw-QUAL.ema)*.05;
-  if(state!=='play'||mapOpen){QUAL.t=0;return}QUAL.t+=raw;if((QUAL.cool-=raw)>0||QUAL.t<3000)return;
-  if(QUAL.ema>1000/45&&QUAL.lv<2){QUAL.lv++;QUAL.dpr=QUAL.lv===1?1:.75;QUAL.cool=4000;resize()}}
-function frame(now){qualTick(now-last);const dt=clamp((now-last)/1000,0,.05);last=now;try{update(dt);ambTick(dt);render();hud(dt)}catch(err){console.error(err)}requestAnimationFrame(frame)}
+function qualTick(raw){if(document.hidden||raw>250)return;QUAL.ema+=(raw-QUAL.ema)*.08;
+  if(coarse&&QUAL.lv<1)QUAL.lv=1; // HP: pencahayaan ringan sejak awal
+  if(state!=='play'||mapOpen){QUAL.t=0;return}QUAL.t+=raw;if((QUAL.cool-=raw)>0||QUAL.t<1200)return;
+  if(QUAL.ema>1000/50&&QUAL.lv<3){QUAL.lv++;QUAL.dpr=QUAL.lv===1?1:QUAL.lv===2?(coarse?1:.85):.7;QUAL.cool=2200;resize()}}
+function frame(now){qualTick(now-last);const dt=clamp((now-last)/1000,0,.1);last=now;try{const n=dt>.034?Math.ceil(dt/.034):1;for(let i=0;i<n;i++)update(dt/n);ambTick(dt);render();hud(dt)}catch(err){console.error(err)}requestAnimationFrame(frame)}
 /* ---------- pembayaran Midtrans (hanya versi web) ----------
    Item eksklusif dibayar dengan Rupiah. Server yang memastikan pembayaran lunas (bertanya langsung ke Midtrans),
    lalu item terbuka. Pembelian terikat ke "kode pembelian" yang bisa dipakai memulihkan item di perangkat lain. */
